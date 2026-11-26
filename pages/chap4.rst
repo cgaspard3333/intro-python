@@ -335,10 +335,10 @@ Dans cet exercice, vous allez créer un simulateur de statistiques sportives pou
 
     Détails des fonctions dans ``match.py``
 
-        - ``simuler_match(equipe: dict) -> dict[str, int]`` : simule un match pour une équipe.
+        - ``simuler_match() -> dict[str, int]`` : simule un match pour une équipe.
             * Génére un nombre aléatoire de buts entre 0 et 5 pour l’équipe.
             * Génére des statistiques aléatoires de possession (entre 40% et 60%), de tirs (entre 5 et 20), et de passes réussies (entre 70% et 90%).
-        La fonction prend en entrée une équipe et retourne un dictionnaire de statistiques (buts, possession, tirs, passes réussies).
+        La fonction retourne un dictionnaire de statistiques (buts, possession, tirs, passes réussies).
 
         - ``afficher_statistiques_match(stats: dict[str, int]) -> None`` : prend en entrée un dictionnaire ``stats`` (contenant les statistiques générées par ``simuler_match``) et les affiche sous un format lisible.
 
@@ -385,7 +385,7 @@ Dans cet exercice, vous allez créer un simulateur de statistiques sportives pou
     * ``creer_equipe(nom: str, joueurs: list[str]) -> dict`` : crée un dictionnaire d'équipe.
     * ``afficher_equipe(equipe: dict) -> None`` : affiche les informations de l’équipe.
 - Module ``match.py`` :
-    * ``simuler_match(equipe: dict) -> dict[str, int]`` : génère des statistiques aléatoires pour un match.
+    * ``simuler_match() -> dict[str, int]`` : génère des statistiques aléatoires pour un match.
     * ``afficher_statistiques_match(stats: dict[str, int]) -> None`` : affiche les statistiques d’un match.
 - Module statistiques.py :
     * ``moyenne_buts_par_match(liste_buts: list[int]) -> float`` : calcule la moyenne des buts sur plusieurs matchs.
