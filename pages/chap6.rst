@@ -520,6 +520,26 @@ Pour éviter les erreurs, vérifiez si un fichier existe avant de le lire ou de 
 
 **Objectif** : Cet exercice est composé de plusieurs petits exercices pour vous entraîner à manipuler et traiter des fichiers avec Python.
 
+.. GROUPE A
+.. step:: reset
+    Dans un premier temps, utilisez l'explorateur de fichiers pour créer un dossier nommé ``Exercice17`` et définissez le comme répertoire de travail dans VSCode (``Fichier > Ouvrir un dossier``).
+
+.. step::
+    Depuis l'interface de VSCode, créer l'aborescence de fichiers suivante :
+
+    .. code-block:: bash
+        .                 # Répertoire de travail (Exercice17/)
+        │
+        ├── main.py                 # Script principal
+        ├── data/                   # Répertoire pour les fichiers de données
+        │   ├── fruits.txt           # Fichier d'entrée
+        │   ├── legumes.txt          # Fichier de sortie
+        │   └── logs/               # Sous-répertoire pour les journaux
+        │       └── logs_28-11-2024.txt
+        └── utils/                  # Répertoire pour les fonctions utilitaires
+            ├── __init__.py         # Fichier pour définir un package Python
+            └── helpers.py          # Module avec des fonctions utiles
+.. GROUPE B
 .. step:: reset
     Dans un premier temps, utilisez l'explorateur de fichiers pour créer un dossier nommé ``Exercice16`` et définissez le comme répertoire de travail dans VSCode (``Fichier > Ouvrir un dossier``).
 
@@ -538,6 +558,7 @@ Pour éviter les erreurs, vérifiez si un fichier existe avant de le lire ou de 
         └── utils/                  # Répertoire pour les fonctions utilitaires
             ├── __init__.py         # Fichier pour définir un package Python
             └── helpers.py          # Module avec des fonctions utiles
+.. FIN GROUPE
 
 .. step:: 
     Dans le terminal de VSCode, tapez la commande ``tree`` (sous Linux) ou ``tree /f`` (sous Windows) et vérifiez que l'arborescence des fichiers est correcte vis à vis de l'arborescence ci-dessus.
@@ -792,6 +813,17 @@ ou encore
     Affichez le nombre de fichiers trouvés et leur chemin absolu.
 
 **Exemple de résultat attendu** :
+.. GROUPE A
+.. code-block:: text
+    >> Entrez l'extension de fichier à rechercher (ex. : .txt) : .txt 
+    >> Entrez le chemin du dossier à rechercher : .
+    >> 
+    >> Nombre de fichiers trouvés : 3
+    >> Fichiers trouvés :
+    >> /home/user/Exercice17/data/fruits_copy.txt
+    >> /home/user/Exercice17/data/fruits.txt
+    >> /home/user/Exercice17/data/logs/logs_28-11-2024.txt
+.. GROUPE B
 .. code-block:: text
     >> Entrez l'extension de fichier à rechercher (ex. : .txt) : .txt 
     >> Entrez le chemin du dossier à rechercher : .
@@ -801,7 +833,181 @@ ou encore
     >> /home/user/Exercice16/data/fruits_copy.txt
     >> /home/user/Exercice16/data/fruits.txt
     >> /home/user/Exercice16/data/logs/logs_28-11-2024.txt
+.. FIN GROUPE
 
+
+.. GROUPE A
+.. INCLURE exos_pendu
+
+.. slide::
+✏️ Exercice 19 : Labyrinthe
+---------------------------
+
+Dans cet exercice, vous allez programmer un jeu de labyrinthe en mode texte. Les niveaux sont stockés dans des fichiers, et le joueur peut sauvegarder sa partie pour la reprendre plus tard.
+
+**Objectifs** :
+
+1. Charger un labyrinthe depuis un fichier texte.
+2. Déplacer le joueur au clavier jusqu'à la sortie, sans traverser les murs.
+3. Sauvegarder une partie en cours dans un fichier, puis la reprendre.
+4. Enregistrer les scores et afficher les meilleurs de chaque niveau.
+
+**Organisation des fichiers** :
+
+.. code-block:: bash
+    .                     # Répertoire de travail (Exercice19/)
+    │
+    ├── main.py           # Menu principal
+    ├── carte.py          # Lecture et affichage des niveaux
+    ├── jeu.py            # Déplacements et déroulement d'une partie
+    ├── sauvegarde.py     # Partie sauvegardée et scores
+    └── niveaux/          # Un fichier par niveau
+        ├── niveau1.txt
+        └── niveau2.txt
+
+Les fichiers ``partie.txt`` et ``scores.txt`` sont créés par le programme lui-même.
+
+**Consignes** :
+
+.. step:: reset
+    **Les niveaux (dossier ``niveaux/``)** :
+
+    Un niveau est un fichier texte : ``#`` pour un mur, une espace pour un couloir, ``D`` pour le départ et ``A`` pour l'arrivée. Toutes les lignes ont la même longueur et le bord est entièrement fermé par des murs. Recopiez les deux niveaux ci-dessous dans ``niveau1.txt`` et ``niveau2.txt``. Vous pouvez ensuite tenter de dessiner d'autres niveaux !
+
+    ``niveau1.txt`` :
+
+    .. code-block:: text
+        ##########
+        #D   #   #
+        # ## # # #
+        #  #   # #
+        ## ##### #
+        #       A#
+        ##########
+
+    ``niveau2.txt`` :
+
+    .. code-block:: text
+        ###############
+        #D    #       #
+        # ### # ##### #
+        #   # #     # #
+        ### # ##### # #
+        #   #     # # #
+        # ####### # # #
+        #       #   #A#
+        ###############
+
+.. step::
+    **Fichier ``carte.py``** :
+
+    - ``lister_niveaux(dossier: str) -> list[str]`` : renvoie les noms des fichiers ``.txt`` du dossier, par ordre alphabétique.
+    - ``charger_carte(chemin: str) -> list[list[str]]`` : lit un niveau et renvoie une liste de caractères par ligne du fichier (sans le retour à la ligne).
+    - ``trouver(carte: list[list[str]], symbole: str) -> tuple[int, int]`` : renvoie la position ``(ligne, colonne)`` du symbole (``D`` ou ``A``).
+    - ``afficher_carte(carte: list[list[str]], position: tuple[int, int]) -> None`` : affiche la carte avec le joueur, représenté par ``@``, à sa position. La carte elle-même ne doit pas être modifiée.
+
+.. step::
+    **Fichier ``jeu.py``** :
+
+    - ``deplacer(carte: list[list[str]], position: tuple[int, int], touche: str) -> tuple[int, int]`` : renvoie la nouvelle position après un appui sur ``z`` (haut), ``q`` (gauche), ``s`` (bas) ou ``d`` (droite). Si un mur bloque le passage, la position ne change pas.
+    - ``jouer(carte: list[list[str]], niveau: str, position: tuple[int, int], coups: int) -> int | None`` : fait jouer le joueur jusqu'à l'arrivée et renvoie le nombre de coups. Si le joueur tape ``p``, la partie est sauvegardée et la fonction renvoie ``None``.
+
+.. step::
+    **Fichier ``sauvegarde.py``** :
+
+    - ``sauvegarder_partie(niveau: str, position: tuple[int, int], coups: int) -> None`` : écrit la partie en cours dans ``partie.txt``, sur une ligne au format ``niveau;ligne;colonne;coups``.
+    - ``charger_partie() -> tuple[str, tuple[int, int], int] | None`` : relit ``partie.txt``, puis supprime ce fichier (une sauvegarde ne sert qu'une fois). Renvoie ``None`` si le fichier n'existe pas.
+    - ``enregistrer_score(nom: str, niveau: str, coups: int) -> None`` : ajoute une ligne ``nom;niveau;coups`` à la fin de ``scores.txt``, sans effacer les scores précédents.
+    - ``meilleurs_scores(niveau: str, nombre: int = 3) -> list[tuple[int, str]]`` : renvoie les ``nombre`` meilleurs scores du niveau, du plus petit nombre de coups au plus grand.
+
+.. step::
+    **Fichier ``main.py``** :
+
+    - Demande le nom du joueur, puis affiche en boucle un menu : nouvelle partie (choix du niveau parmi les fichiers du dossier ``niveaux/``), reprise de la partie sauvegardée, meilleurs scores d'un niveau, quitter.
+    - À la fin d'une partie, affiche le nombre de coups et enregistre le score.
+
+**Règles du jeu** :
+
+- Le joueur part de ``D`` et doit atteindre ``A``.
+- Un coup n'est compté que si le joueur s'est réellement déplacé : foncer dans un mur ou taper une touche invalide affiche un message, sans compter de coup.
+- Le score est le nombre de coups : plus il est petit, meilleur il est.
+
+**Exemple de résultat attendu** :
+.. spoiler::
+    .. code-block:: text
+        >> === Labyrinthe ===
+        >> Entrez votre nom : Alice
+        >>
+        >> 1. Nouvelle partie
+        >> 2. Reprendre la partie sauvegardée
+        >> 3. Meilleurs scores
+        >> 4. Quitter
+        >> Choix : 1
+        >> Niveaux disponibles :
+        >> 1. niveau1.txt
+        >> 2. niveau2.txt
+        >> Choisissez un niveau : 1
+        >> ##########
+        >> #@   #   #
+        >> # ## # # #
+        >> #  #   # #
+        >> ## ##### #
+        >> #       A#
+        >> ##########
+        >> Coups : 0
+        >> Déplacement (z/q/s/d, p pour sauvegarder) : z
+        >> Mur ! Vous ne pouvez pas aller par là.
+        >> Déplacement (z/q/s/d, p pour sauvegarder) : x
+        >> Touche invalide.
+        >> Déplacement (z/q/s/d, p pour sauvegarder) : s
+        >> ##########
+        >> #D   #   #
+        >> #@## # # #
+        >> #  #   # #
+        >> ## ##### #
+        >> #       A#
+        >> ##########
+        >> Coups : 1
+        # ... (deux autres déplacements : s puis d)
+        >> Déplacement (z/q/s/d, p pour sauvegarder) : p
+        >> Partie sauvegardée.
+        >>
+        >> 1. Nouvelle partie
+        >> 2. Reprendre la partie sauvegardée
+        >> 3. Meilleurs scores
+        >> 4. Quitter
+        >> Choix : 2
+        >> ##########
+        >> #D   #   #
+        >> # ## # # #
+        >> # @#   # #
+        >> ## ##### #
+        >> #       A#
+        >> ##########
+        >> Coups : 3
+        # ... (suite de la partie)
+        >> Déplacement (z/q/s/d, p pour sauvegarder) : d
+        >> ##########
+        >> #D   #   #
+        >> # ## # # #
+        >> #  #   # #
+        >> ## ##### #
+        >> #       @#
+        >> ##########
+        >> Coups : 11
+        >> Bravo Alice, vous êtes sorti en 11 coups !
+        >>
+        >> 1. Nouvelle partie
+        >> 2. Reprendre la partie sauvegardée
+        >> 3. Meilleurs scores
+        >> 4. Quitter
+        >> Choix : 3
+        >> Niveaux disponibles :
+        >> 1. niveau1.txt
+        >> 2. niveau2.txt
+        >> Choisissez un niveau : 1
+        >> 1. Alice : 11 coups
+.. FIN GROUPE
 
 .. slide::
 🏋️ Exercices supplémentaires

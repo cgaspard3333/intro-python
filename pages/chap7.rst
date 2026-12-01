@@ -383,7 +383,7 @@ Imaginons une classe parent ``Animal`` et une classe enfant ``Chien``.
 
 .. slide::
 .. GROUPE A
-✏️ Exercice 18 : Classe Personne
+✏️ Exercice 20 : Classe Personne
 ------------------------------------------
 .. GROUPE B
 ✏️ Exercice 17 : Classe Personne
@@ -403,7 +403,7 @@ Imaginons une classe parent ``Animal`` et une classe enfant ``Chien``.
 
 .. slide::
 .. GROUPE A
-✏️ Exercice 19 : Classe Voiture
+✏️ Exercice 21 : Classe Voiture
 -------------------------------
 .. GROUPE B
 ✏️ Exercice 18 : Classe Voiture
@@ -425,7 +425,7 @@ Imaginons une classe parent ``Animal`` et une classe enfant ``Chien``.
 
 .. slide::
 .. GROUPE A
-✏️ Exercice 20 : Gestion d’une bibliothèque
+✏️ Exercice 22 : Gestion d’une bibliothèque
 ---------------------------------------------
 .. GROUPE B
 ✏️ Exercice 19 : Gestion d’une bibliothèque
@@ -444,7 +444,7 @@ Imaginons une classe parent ``Animal`` et une classe enfant ``Chien``.
 
 .. slide::
 .. GROUPE A
-✏️ Exercice 21 : Classe Compte Bancaire
+✏️ Exercice 23 : Classe Compte Bancaire
 ----------------------------------------
 .. GROUPE B
 ✏️ Exercice 20 : Classe Compte Bancaire
@@ -467,7 +467,7 @@ Imaginons une classe parent ``Animal`` et une classe enfant ``Chien``.
 
 .. slide::
 .. GROUPE A
-✏️ Exercice 22 : Classe Employe avec variable de classe
+✏️ Exercice 24 : Classe Employe avec variable de classe
 -------------------------------------------------------
 .. GROUPE B
 ✏️ Exercice 21 : Classe Employe avec variable de classe
@@ -487,7 +487,7 @@ Imaginons une classe parent ``Animal`` et une classe enfant ``Chien``.
 
 .. slide::
 .. GROUPE A
-✏️ Exercice 23 : Usine de jouets
+✏️ Exercice 25 : Usine de jouets
 --------------------------------
 .. GROUPE B
 ✏️ Exercice 22 : Usine de jouets

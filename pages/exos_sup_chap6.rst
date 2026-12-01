@@ -7,6 +7,7 @@ Sur cette page se trouvent des exercices supplémentaires pour vous entraîner. 
     * Moyen : ⚖️
     * Difficile : 🌶️
 
+.. MASQUER
 🍀 Exercice 19 : Évaluation des notes d’une classe
 --------------------------------------------------
 
@@ -60,110 +61,10 @@ Remplissez un fichier texte (``notes.txt``) avec les notes obtenues par des étu
         >> Statistiques de la classe :
         >> Moyenne générale de la classe : 10.13
         >> Écart type des moyennes : 1.23
+.. FIN MASQUER
 
-⚖️ Exercice 20 : Jeu du pendu amélioré
--------------------------------------
-
-Dans cet exercice, vous allez développer une version avancée du jeu du pendu. Le programme sera divisé en plusieurs modules pour garantir une structure claire et organisée.
-
-**Objectifs** :
-
-1. Deviner un mot parmi une liste stockée dans un fichier.
-2. Gérer les scores des joueurs en fonction des tentatives restantes.
-3. Ajouter des niveaux de difficulté :
-   - *Facile* : Plus de tentatives, mots courts.
-   - *Difficile* : Moins de tentatives, mots longs.
-4. Enrichir l'expérience avec des illustrations ASCII du pendu pour chaque tentative incorrecte.
-
-**Consignes** :
-
-.. step:: reset
-    **Fichier principal (``main.py``)** :
-
-    - Coordonne les différents modules du programme.
-    - Affiche un menu principal permettant :
-        - De choisir un niveau de difficulté.
-        - De lancer une nouvelle partie.
-        - D'afficher les scores des joueurs.
-    - Demande le nom du joueur au début.
-    - Affiche le score final une fois la partie terminée.
-
-.. step::
-    **Fichier de gestion des données (``data.py``)** :
-
-    Ce fichier contient les fonctions pour :
-
-    - **Charger les mots** : Lire une liste de mots depuis un fichier texte (``mots.txt``).
-        - Mots courts (3 à 5 lettres) pour le niveau facile.
-        - Mots longs (6 lettres ou plus) pour le niveau difficile.
-    - **Sauvegarder les scores** : Enregistrer les scores dans un fichier texte (``scores.txt``).
-
-.. step::
-    **Fichier des fonctions du jeu (``jeu.py``)** :
-
-    Ce fichier contient les fonctions principales du jeu du pendu :
-
-    1. Sélectionner un mot : En fonction du niveau de difficulté.
-    2. Affichage progressif : Montrer les lettres découvertes et masquer les autres par `_`.
-    3. Gestion des entrées : Valider les lettres proposées par le joueur.
-    4. Gestion des erreurs : Diminuer les tentatives restantes pour chaque erreur.
-    5. Illustrations ASCII : Afficher une représentation graphique du pendu à chaque étape.
-
-.. step::
-    **Fichier de gestion des scores (``score.py``)** :
-
-    Ce fichier contient les fonctions pour :
-
-    1. Ajouter un score pour un joueur après une partie.
-    2. Afficher les scores classés par ordre décroissant.
-    3. Gérer les statistiques globales de la classe, par exemple :
-        - Score moyen.
-        - Joueur avec le meilleur score.
-
-**Règles du jeu** :
-
-
-- **Objectif** : Deviner un mot en proposant des lettres une par une.
-- **Le joueur a un nombre limité de tentatives** :
-    - Niveau *facile* : 10 tentatives.
-    - Niveau *difficile* : 6 tentatives.
-- Chaque tentative incorrecte réduit le nombre de coups restants.
-- Si le mot est deviné avant que toutes les tentatives soient utilisées, le joueur gagne des points :
-    - **Score** : Nombre de coups restants à la fin.
-- Le score est sauvegardé dans ``scores.txt``.
-
-**Organisation des fichiers** :
-
-
-1. ``main.py`` : Gestion principale et menu interactif.
-2. ``data.py`` : Gestion des fichiers (*mots.txt* et *scores.txt*).
-3. ``jeu.py`` : Logique du jeu (affichage, vérification des lettres, etc.).
-4. ``score.py`` : Gestion des scores et des statistiques.
-
-**Exemple de résultat attendu** :
-.. spoiler::
-    .. code-block:: text
-        >> === Jeu du Pendu === 
-        >> 1. Nouvelle Partie
-        >> 2. Afficher les Scores
-        >> 3. Quitter
-        >> Choix : 1 
-        >> Entrez votre nom : Alice 
-        >> Choisissez un niveau de difficulté : 
-        >> 1. Facile 
-        >> 2. Difficile
-        >> Choix : 1 
-        >> Mot à deviner : _ _ _ _ _ 
-        >> Entrez une lettre : a 
-        >> Mot à deviner : a _ _ _ _ 
-        >> Nombre de tentatives restantes : 9 
-
-        # ... (Suite du jeu) 
-
-        >> === Fin de la Partie === Alice, votre score est : 6
-
-⚖️ Exercice 21 : Recherche avancée - Recherche par interpolation
----------------------------------------------------------------
+⚖️ Exercice Sup. 19 : Recherche avancée - Recherche par interpolation
+---------------------------------------------------------------------
 
 **Objectifs** : 
 
@@ -247,8 +148,18 @@ Dans cet exercice, vous allez développer une version avancée du jeu du pendu. 
             - Recherche par interpolation : 1 itération.
             - Recherche dichotomique : 3 itérations.
 
-🌶️ Exercice 22 : Jeu de Nim
----------------------------
+.. GROUPE B
+.. INCLURE exos_pendu
+.. FIN GROUPE
+
+.. slide::
+.. GROUPE A
+🌶️ Exercice Sup. 20 : Jeu de Nim
+--------------------------------
+.. GROUPE B
+🌶️ Exercice Sup. 21 : Jeu de Nim
+--------------------------------
+.. FIN GROUPE
 
 Implémentez un jeu interactif de Nim où deux joueurs (humains ou un humain contre l'ordinateur) s'affrontent. Pour cela, vous devrez implémenter plusieurs fonctionnalités :
 
@@ -308,8 +219,13 @@ Implémentez un jeu interactif de Nim où deux joueurs (humains ou un humain con
         >> Choisissez une pile (1, 2 ou 3) : 
 
 
-🌶️ Exercice 23 : Cryptage et Décryptage de messages avec Clés Multiples
-------------------------------------------------------
+.. GROUPE A
+🌶️ Exercice Sup. 21 : Cryptage et Décryptage de messages avec Clés Multiples
+----------------------------------------------------------------------
+.. GROUPE B
+🌶️ Exercice Sup. 22 : Cryptage et Décryptage de messages avec Clés Multiples
+----------------------------------------------------------------------
+.. FIN GROUPE
 
 Implémentez un programme qui permet de crypter et de décrypter des messages en utilisant différentes clés de chiffrement. Les messages cryptés et décryptés seront enregistrés dans des fichiers, et le programme proposera une gestion dynamique des clés utilisées. Le cryptage est un processus visant à rendre un message illisible afin de le protéger. Le décryptage permet de retrouver le message original grâce à une clé.
 
