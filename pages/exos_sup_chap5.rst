@@ -187,7 +187,7 @@ La matrice \( P \) est une matrice carrée où chaque ligne \( i \) représente 
 ⚖️ Exercice Sup. 16 : Encore un peu de ``numpy``
 -------------------------------------------------
 
-**Consigne** : Ces questions prolongent l'Exercice 14. Comme dans celui-ci, n'utilisez pas de boucle ``for`` ou ``while``, fixez la seed à 42 dès que vous créez un array aléatoire, et consultez la documentation de ``numpy`` pour trouver les fonctions nécessaires.
+**Consigne** : Ces questions prolongent l'Exercice 14. Comme dans celui-ci, n'utilisez pas de boucle ``for`` ou ``while``, appelez ``numpy.random.seed(42)`` une seule fois au début de votre programme, et consultez la documentation de ``numpy`` pour trouver les fonctions nécessaires.
 
 .. step:: reset
     Créer un array 2D de taille (6, 6) dont chaque ligne contient les nombres entiers allant de 0 à 5. Créer ensuite un array 2D aléatoire de taille (10, 10), puis échanger ses lignes 3 et 6.
