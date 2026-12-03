@@ -634,8 +634,8 @@ Dans les f-strings, on peut combiner ces options avec une largeur de champ pour 
         print(f"{'Produit':<10} {'Prix':>10} {'Quantité':>10}")
         print(f"{produit:<10} {prix:>10.2f} {quantite:>10}")
 
-        >> Produit          Prix    Quantité
-        >> Pommes           1.23          10
+        >> Produit          Prix   Quantité
+        >> Pommes           1.23         10
     
     Explications :
 
@@ -821,80 +821,144 @@ Vous êtes chargé de développer un programme de facturation pour une entrepris
 .. FIN GROUPE
 
 .. MASQUER
-.. |code_struct_package| div::
-    .. code-block:: text
-        mon_package/
-        ├── __init__.py
-        ├── module1.py
-        └── module2.py
-
-.. |code_align| div::
-    .. code-block:: python
-        produit = "Pommes"
-        prix = 1.23
-        print(f"{'Produit':<10} {'Prix':>10}")
-        print(f"{produit:<10} {prix:>10.2f}")
-
-        >> Produit    Prix
-        >> Pommes     1.23
-
 .. slide::
 ✅ Récapitulatif de Chapitre
 ----------------------------
 
-1. **Modules en Python**
-    - Un **module** est un fichier contenant du code Python réutilisable (fonctions, variables, classes).
-    - **Importation de modules** :
-        - ``import module`` : importe tout le module.
-        - ``from module import fonction`` : importe une fonction spécifique.
-        - ``import module as alias`` : importe le module avec un alias.
-    - **Modules intégrés courants** :
-        - ``math`` : fonctions mathématiques.
-        - ``random`` : génération de nombres aléatoires.
-        - ``datetime`` : manipulation de dates et heures.
+.. recap::
 
-2. **Modules Externes et ``pip``**
-    - ``pip`` est le gestionnaire de paquets Python pour installer des modules externes.
-        - **Installer** un module : ``pip install nom_du_module``.
-        - **Mettre à jour** un module : ``pip install --upgrade nom_du_module``.
-        - **Désinstaller** un module : ``pip uninstall nom_du_module``.
-    - Exemples de modules externes :
-        - ``numpy``, ``pandas``, ``matplotlib``.
+    .. carte:: Importer un module
 
-3. **Création de Modules et Packages Personnalisés**
-    - **Créer un module** : écrire des fonctions dans un fichier ``.py``.
-    - **Créer un package** : dossier avec un fichier ``__init__.py`` et plusieurs modules.
-        - **Structure d'un package** :
-            |code_struct_package|
+        .. code-block:: python
 
-    - **Utilisation de ``__init__.py``** :
-        - Facilite les importations en spécifiant les modules accessibles.
-        - Exemple : ``from .module1 import fonction1``.
+            import math
+            print(math.sqrt(16))
 
-4. **Arrondi et Troncature des Nombres**
-    - **Fonction ``round()``** :
-        - ``round(nombre, n)`` : arrondit à ``n`` décimales.
-        - ``round(nombre)`` : arrondit à l'entier le plus proche.
-    - **Fonctions du module ``math``** :
-        - ``math.ceil(x)`` : arrondi au supérieur.
-        - ``math.floor(x)`` : arrondi à l'inférieur.
-        - ``math.trunc(x)`` : troncature de la partie décimale.
+            from math import sqrt
+            print(sqrt(25))
 
-5. **Affichage Avancé avec ``print()``**
-    - **Formatage de chaînes** :
-        - Opérateur ``%`` : ``"Âge : %d" % age``.
-        - Méthode ``format()`` : ``"Âge : {}".format(age)``.
-        - F-strings (recommandé) : ``f"Âge : {age}"``.
-    - **Formatage de nombres** :
-        - Nombre de décimales : ``f"{pi:.2f}"`` affiche ``pi`` avec 2 décimales.
-    - **Alignement et Largeur** :
-        - Alignement à gauche : ``<``, droite : ``>``, centré : ``^``.
-        - Exemple :
-            |code_align| 
+            import math as m
+            print(m.sqrt(36))
 
-    - **Affichage de pourcentages** :
-        - ``f"{taux:.1%}"`` affiche le taux en pourcentage avec 1 décimale.
+        Le module entier, une fonction seule, ou sous un autre nom. Avec ``import module``, le nom du module reste à écrire devant chaque appel ; avec ``from ... import ...``, non.
+
+    .. carte:: Trois modules intégrés
+
+        * ``math`` Racine carrée, cosinus, exponentielle, logarithme
+        * ``random`` Tirage de nombres aléatoires
+        * ``datetime`` Dates et heures
+
+        Ils sont livrés avec Python : rien à installer.
+
+    .. carte:: Installer un module externe
+
+        .. code-block:: bash
+
+            pip install numpy
+            pip install --upgrade numpy
+            pip uninstall numpy
+
+        Installer, mettre à jour, désinstaller. Ces lignes se tapent dans le terminal, pas dans le programme.
+
+    .. carte:: Écrire son propre module
+
+        .. code-block:: python
+
+            # operations.py
+            def addition(a, b):
+                return a + b
+
+            # main.py
+            import operations as op
+            print(op.addition(5, 3))
+
+        Un module est un fichier ``.py`` comme les autres : c'est l'import qui en fait un module.
+
+    .. carte:: Regrouper en package
+
+        .. code-block:: text
+
+            mon_projet/
+            ├── main.py
+            └── calculs/
+                ├── __init__.py
+                ├── operations.py
+                └── statistiques.py
+
+        ``from calculs.operations import addition``
+
+        ``__init__.py`` peut rester vide, mais il doit exister : c'est lui qui fait du dossier un package. En y plaçant les imports, ``from calculs import addition`` suffit ensuite.
+
+    .. carte:: Formater une chaîne
+
+        .. code-block:: python
+
+            nom, age = "Alice", 25
+
+            "%s, %d ans" % (nom, age)
+            "{}, {} ans".format(nom, age)
+            f"{nom}, {age} ans"
+
+        Les trois écritures construisent la même chaîne, ``Alice, 25 ans``. La f-string est la plus courte et la plus lisible : c'est celle du cours à partir d'ici.
+
+    .. carte:: Décimales et pourcentages
+
+        .. code-block:: python
+
+            pi = 3.141592653589
+            print(f"{pi:.3f}")
+
+            >> 3.142
+
+            taux = 0.857542
+            print(f"{taux:.2%}")
+
+            >> 85.75%
+
+        ``:.nf`` affiche ``n`` décimales. ``:.n%`` multiplie par 100 et ajoute le signe.
+
+    .. carte:: Aligner en colonnes
+
+        .. code-block:: python
+
+            f"{'Produit':<9}{'Prix':>7}"
+            f"{'Pommes':<9}{1.23:>7.2f}"
+
+        .. code-block:: text
+
+            Produit     Prix
+            Pommes      1.23
+
+        * ``<`` Aligné à gauche
+        * ``>`` Aligné à droite
+        * ``^`` Centré
+
+        Le nombre qui suit est la largeur de la colonne, en caractères.
+
+    .. carte:: Pièges à éviter
+
+        * Avec ``import math``, il faut écrire ``math.sqrt(16)`` : ``sqrt(16)`` seul lève une ``NameError``.
+        * Sans ``__init__.py``, le dossier n'est pas un package et l'import échoue.
+        * ``round(2.5)`` renvoie ``2`` et non ``3`` : à égalité, Python arrondit vers l'entier pair.
+        * ``round()`` calcule une nouvelle valeur ; ``:.2f`` ne change que l'affichage, la variable garde toutes ses décimales.
+
+    .. carte:: Arrondir ou tronquer
+
+        +---------------------+---------------+---------------+
+        |                     | ``3.7``       | ``-3.7``      |
+        +=====================+===============+===============+
+        | ``round(x)``        | 4             | -4            |
+        +---------------------+---------------+---------------+
+        | ``math.ceil(x)``    | 4             | -3            |
+        +---------------------+---------------+---------------+
+        | ``math.floor(x)``   | 3             | -4            |
+        +---------------------+---------------+---------------+
+        | ``math.trunc(x)``   | 3             | -3            |
+        +---------------------+---------------+---------------+
+
+        ``round(x, n)`` arrondit à ``n`` décimales. ``ceil`` monte toujours, ``floor`` descend toujours, ``trunc`` coupe la partie décimale : sur un nombre négatif, descendre et couper ne mènent pas au même entier.
 .. FIN MASQUER
+
 
 
 .. slide::
