@@ -840,7 +840,7 @@ Vous êtes chargé de développer un programme de facturation pour une entrepris
             import math as m
             print(m.sqrt(36))
 
-        Le module entier, une fonction seule, ou sous un autre nom. Avec ``import module``, le nom du module reste à écrire devant chaque appel ; avec ``from ... import ...``, non.
+        Avec ``import module``, le nom du module reste devant chaque appel ; avec ``from ... import ...``, non.
 
     .. carte:: Trois modules intégrés
 
@@ -848,9 +848,19 @@ Vous êtes chargé de développer un programme de facturation pour une entrepris
         * ``random`` Tirage de nombres aléatoires
         * ``datetime`` Dates et heures
 
+        .. code-block:: python
+
+            math.sqrt(16)
+            random.randint(1, 10)
+            datetime.now()
+
         Ils sont livrés avec Python : rien à installer.
 
     .. carte:: Installer un module externe
+
+        * ``numpy`` Calcul numérique et tableaux
+        * ``pandas`` Analyse de données
+        * ``matplotlib`` Visualisation
 
         .. code-block:: bash
 
@@ -858,7 +868,7 @@ Vous êtes chargé de développer un programme de facturation pour une entrepris
             pip install --upgrade numpy
             pip uninstall numpy
 
-        Installer, mettre à jour, désinstaller. Ces lignes se tapent dans le terminal, pas dans le programme.
+        Installer, mettre à jour, désinstaller, dans le terminal — pas dans le programme.
 
     .. carte:: Écrire son propre module
 
@@ -872,7 +882,7 @@ Vous êtes chargé de développer un programme de facturation pour une entrepris
             import operations as op
             print(op.addition(5, 3))
 
-        Un module est un fichier ``.py`` comme les autres : c'est l'import qui en fait un module.
+        Un module est un fichier ``.py`` comme les autres : c'est l'import qui en fait un module. Il doit être dans le même dossier que le programme qui l'importe.
 
     .. carte:: Regrouper en package
 
@@ -887,7 +897,7 @@ Vous êtes chargé de développer un programme de facturation pour une entrepris
 
         ``from calculs.operations import addition``
 
-        ``__init__.py`` peut rester vide, mais il doit exister : c'est lui qui fait du dossier un package. En y plaçant les imports, ``from calculs import addition`` suffit ensuite.
+        ``__init__.py`` peut rester vide, mais doit exister : c'est lui qui fait du dossier un package.
 
     .. carte:: Formater une chaîne
 
@@ -899,7 +909,7 @@ Vous êtes chargé de développer un programme de facturation pour une entrepris
             "{}, {} ans".format(nom, age)
             f"{nom}, {age} ans"
 
-        Les trois écritures construisent la même chaîne, ``Alice, 25 ans``. La f-string est la plus courte et la plus lisible : c'est celle du cours à partir d'ici.
+        Avec ``%``, ``%s`` attend un texte, ``%d`` un entier et ``%f`` un décimal. Les trois écritures donnent la même chaîne : la f-string est la plus courte et la plus lisible, c'est celle du cours à partir d'ici.
 
     .. carte:: Décimales et pourcentages
 
@@ -933,7 +943,7 @@ Vous êtes chargé de développer un programme de facturation pour une entrepris
         * ``>`` Aligné à droite
         * ``^`` Centré
 
-        Le nombre qui suit est la largeur de la colonne, en caractères.
+        Le nombre qui suit est la largeur de la colonne.
 
     .. carte:: Pièges à éviter
 
