@@ -40,6 +40,13 @@ namespace Cours;
  *    trouvent sont eux-mêmes mis de côté, et le passage revient en retirant
  *    les deux lignes.
  *
+ *    En aperçu local (DEV=1), au contraire, le passage est gardé : c'est le
+ *    seul moyen de relire un récapitulatif avant de le publier. Les deux
+ *    lignes disparaissent comme toujours, et ce qu'elles encadrent est lu
+ *    normalement — marqueurs de groupe compris. Le site publié, lui, ne
+ *    change pas : getRevealed() liste les pages concernées pour que la
+ *    construction le dise.
+ *
  * S'y ajoute le sommaire : un groupe dont la configuration donne une liste de
  * pages ne voit que celles-là. Les entrées de « .. toctree:: » qui n'y sont
  * pas sont retirées, et les pages correspondantes ne sont donc pas
@@ -60,16 +67,30 @@ class Preprocessor
     private $source;
     private $known;
     private $warnings = array();
+    private $reveal;
+    private $revealed = array();
 
     /**
      * $known : les identifiants de groupe qui existent. Un marqueur qui en
      * nomme un autre est signalé — sans quoi « .. GROUPE B » mal orthographié
      * ferait disparaître un passage sans rien dire.
+     *
+     * $reveal : en aperçu local, garder ce que « .. MASQUER » met de côté.
      */
-    public function __construct($source, array $known = array())
+    public function __construct($source, array $known = array(), $reveal = false)
     {
         $this->source = rtrim($source, '/');
         $this->known = $known;
+        $this->reveal = (bool) $reveal;
+    }
+
+    /**
+     * Les pages dont un passage masqué a été révélé, « page => lignes ».
+     * Vide hors aperçu local.
+     */
+    public function getRevealed()
+    {
+        return $this->revealed;
     }
 
     public function getWarnings()
@@ -167,6 +188,11 @@ class Preprocessor
         foreach ($lines as $number => $line) {
             if (preg_match(self::HIDE, $line)) {
                 $aside = $number + 1;
+
+                if ($this->reveal) {
+                    $this->revealed[basename($path, '.rst')][] = $aside;
+                }
+
                 $out[] = '';
                 continue;
             }
@@ -178,8 +204,9 @@ class Preprocessor
             }
 
             // Ce qui est mis de côté est opaque : même les marqueurs de
-            // groupe qui s'y trouvent restent lettre morte.
-            if ($aside !== null) {
+            // groupe qui s'y trouvent restent lettre morte. En aperçu local,
+            // le passage est au contraire lu comme le reste de la page.
+            if ($aside !== null && !$this->reveal) {
                 $out[] = '';
                 continue;
             }

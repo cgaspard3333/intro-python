@@ -38,6 +38,10 @@ de MathJax.
 reconstruit à chaque modification de `pages/`, `themes/` ou `src/`. Le
 navigateur se recharge tout seul. `PORT=9000 ./watch.sh` pour changer de port.
 
+L'aperçu local montre en plus ce que `.. MASQUER` met de côté — un
+récapitulatif se relit ainsi avant d'être publié. La construction nomme les
+pages concernées ; le site publié, lui, ne les contient pas.
+
 Les autres commandes :
 
 | Commande     | Effet                                                |

@@ -30,7 +30,8 @@ $config['dev'] = (bool) getenv('DEV');
 
 $preprocessor = new Cours\Preprocessor(
     $root.'/pages',
-    array_map(function ($group) { return $group['id']; }, $config['groups'])
+    array_map(function ($group) { return $group['id']; }, $config['groups']),
+    $config['dev']          // en aperçu local, « .. MASQUER » ne masque plus
 );
 
 // Coloration syntaxique : le paquet complet de highlight.js pèse 900 ko pour
@@ -64,6 +65,13 @@ foreach ($config['groups'] as $group) {
 
 foreach ($preprocessor->getWarnings() as $warning) {
     fwrite(STDERR, 'Attention — '.$warning."\n");
+}
+
+// Ce que l'aperçu local montre en plus : à dire, sans quoi on croirait que
+// les étudiants le voient aussi.
+foreach ($preprocessor->getRevealed() as $page => $lines) {
+    echo '* '.$page.' : passage masqué affiché en local seulement (ligne '
+        .implode(', ', array_unique($lines))."), invisible sur le site publié\n";
 }
 
 // Les ressources communes aux deux groupes et à la page d'accueil, écrites
