@@ -336,8 +336,11 @@ img { max-width: 100%; height: auto; }
     background: var(--accent-soft);
 }
 
-.navChildren { margin-left: 1.75rem; }
-.navChildren .navLink { font-size: .85rem; }
+/* Les sous-entrées — récapitulatif de chapitre, exercices supplémentaires —
+   sont d'un cran plus petites et moins décalées que les chapitres : leur
+   libellé tient alors sur une seule ligne, et la colonne respire. */
+.navChildren { margin-left: 1.4rem; }
+.navChildren .navLink { padding: .26rem .45rem; font-size: .78rem; }
 
 .navOutline { margin: .15rem 0 .5rem 1.75rem; border-left: 1px solid var(--rule); }
 .outlineLink {
