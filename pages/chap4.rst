@@ -856,25 +856,6 @@ Vous êtes chargé de développer un programme de facturation pour une entrepris
 
         Ils sont livrés avec Python : rien à installer.
 
-    .. carte:: Installer un module externe
-
-        * ``numpy`` Calcul numérique et tableaux
-        * ``pandas`` Analyse de données
-        * ``matplotlib`` Visualisation
-
-        .. code-block:: bash
-
-            # Installer
-            pip install numpy
-            # Mettre à jour
-            pip install --upgrade numpy
-            # Désinstaller
-            pip uninstall numpy
-            # Lister les modules
-            pip list
-
-        Dans le terminal, jamais dans le programme.
-
     .. carte:: Écrire son propre module
 
         .. code-block:: python
@@ -904,21 +885,60 @@ Vous êtes chargé de développer un programme de facturation pour une entrepris
 
         ``__init__.py`` peut rester vide, mais doit exister : c'est lui qui fait du dossier un package.
 
+    .. carte:: Installer un module externe
+
+        * ``numpy`` Calcul numérique et tableaux
+        * ``pandas`` Analyse de données
+        * ``matplotlib`` Visualisation
+
+        .. code-block:: bash
+
+            # Installer
+            pip install numpy
+            # Mettre à jour
+            pip install --upgrade numpy
+            # Désinstaller
+            pip uninstall numpy
+            # Lister les modules
+            pip list
+
+        Dans le terminal, jamais dans le programme.
+
     .. carte:: Formater une chaîne
 
         .. code-block:: python
 
             nom, age = "Alice", 25
 
-            "%s, %d ans" % (nom, age)
-            "{}, {} ans".format(nom, age)
-            f"{nom}, {age} ans"
+            "%s, %d" % (nom, age)
+            "{}, {}".format(nom, age)
+            f"{nom}, {age}"
 
         * ``%s`` Un texte
         * ``%d`` Un entier
         * ``%f`` Un décimal
 
         Les marqueurs de ``%`` annoncent un type. Les trois écritures donnent la même chaîne : la f-string est la plus courte et la plus lisible, c'est celle du cours à partir d'ici.
+
+    .. carte:: Aligner en colonnes
+
+        .. code-block:: python
+
+            f"{'Nom':<8}{'Prix':>6}"
+            f"{'Pommes':<8}{1.5:>6.2f}"
+            f"{'Café':<8}{12.9:>6.2f}"
+
+        .. code-block:: text
+
+            Nom       Prix
+            Pommes    1.50
+            Café     12.90
+
+        * ``<`` Aligné à gauche
+        * ``>`` Aligné à droite
+        * ``^`` Centré
+
+        La largeur suit le signe : 8 pour le nom, 6 pour le prix.
 
     .. carte:: Décimales et pourcentages
 
@@ -935,26 +955,6 @@ Vous êtes chargé de développer un programme de facturation pour une entrepris
             >> 85.75%
 
         ``:.nf`` affiche ``n`` décimales. ``:.n%`` multiplie par 100 et ajoute le signe.
-
-    .. carte:: Aligner en colonnes
-
-        .. code-block:: python
-
-            f"{'Produit':<9}{'Prix':>7}"
-            f"{'Pommes':<9}{1.5:>7.2f}"
-            f"{'Chocolat':<9}{12.9:>7.2f}"
-
-        .. code-block:: text
-
-            Produit     Prix
-            Pommes      1.50
-            Chocolat   12.90
-
-        * ``<`` Aligné à gauche
-        * ``>`` Aligné à droite
-        * ``^`` Centré
-
-        La largeur suit le signe : 9 pour le nom, 7 pour le prix.
 
     .. carte:: Pièges à éviter
 
