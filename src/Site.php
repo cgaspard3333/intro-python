@@ -315,6 +315,11 @@ class Site extends Builder
                 }
 
                 $children = array();
+                $recap = $this->recapEntry($meta);
+
+                if ($recap) {
+                    $children[] = $recap;
+                }
 
                 foreach ($meta['tocs'] as $childToc) {
                     foreach ($childToc as $childFile) {
@@ -343,6 +348,37 @@ class Site extends Builder
         }
 
         return $entries;
+    }
+
+    /**
+     * Le récapitulatif n'est pas une page : c'est la dernière section du
+     * chapitre. Le sommaire le liste tout de même sous son chapitre, comme
+     * les exercices supplémentaires, pour qu'on y revienne sans parcourir
+     * toute la page. Un chapitre dont le récapitulatif est encore masqué n'a
+     * pas la section, donc pas d'entrée.
+     */
+    private function recapEntry(array $meta)
+    {
+        if (!isset($meta['titles'][0][1]) || !$meta['titles'][0][1]) {
+            return null;
+        }
+
+        foreach ($meta['titles'][0][1] as $position => $entry) {
+            if (is_array($entry[0])
+                || mb_stripos($this->plain($entry[0]), 'récapitulatif') === false) {
+                continue;
+            }
+
+            return array(
+                'url' => $meta['url'].'#title.1.'.($position + 1),
+                'title' => $entry[0],
+                'titles' => array(),
+                'children' => array(),
+                'progress' => false,
+            );
+        }
+
+        return null;
     }
 
     private function renderNavigation(array $entries, $current)
