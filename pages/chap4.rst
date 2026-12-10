@@ -118,7 +118,7 @@ Exemples de modules externes couramment utilisés :
 - ``pandas`` : pour l’analyse de données.
 - ``matplotlib`` : pour la visualisation de données.
 
-``pip`` est le **gestionnaire de paquets Python**. Il permet d’**installer**, **mettre à jour** et **désinstaller** des modules externes.
+``pip`` est le **gestionnaire de paquets Python**. Il permet d’**installer**, **mettre à jour**, **désinstaller** et **lister** des modules externes.
 
 On peut installer un module externe avec la commande suivante (à exécuter dans un terminal) :
 .. code-block:: bash
@@ -136,6 +136,10 @@ On peut le mettre à jour avec la commande suivante :
 Ou le désinstaller avec la commande suivante :
 .. code-block:: bash
     pip uninstall nom_du_module
+
+Enfin, pour savoir ce qui est déjà installé sur la machine :
+.. code-block:: bash
+    pip list
 
 
 .. slide::
@@ -940,6 +944,13 @@ Vous êtes chargé de développer un programme de facturation pour une entrepris
 
         La largeur suit le signe : 8 pour le nom, 6 pour le prix.
 
+    .. carte:: Pièges à éviter
+
+        * Avec ``import math``, il faut écrire ``math.sqrt(16)`` : ``sqrt(16)`` seul lève une ``NameError``.
+        * Le module ``datetime`` contient une classe du même nom : sans ``from datetime import datetime``, il faut écrire ``datetime.datetime.now()``.
+        * ``round(2.5)`` renvoie ``2`` et non ``3`` : à égalité, Python arrondit vers l'entier pair.
+        * ``round()`` calcule une nouvelle valeur ; ``:.2f`` ne change que l'affichage, la variable garde toutes ses décimales.
+
     .. carte:: Décimales et pourcentages
 
         .. code-block:: python
@@ -955,13 +966,6 @@ Vous êtes chargé de développer un programme de facturation pour une entrepris
             >> 85.75%
 
         ``:.nf`` affiche ``n`` décimales. ``:.n%`` multiplie par 100 et ajoute le signe.
-
-    .. carte:: Pièges à éviter
-
-        * Avec ``import math``, il faut écrire ``math.sqrt(16)`` : ``sqrt(16)`` seul lève une ``NameError``.
-        * Sans ``__init__.py``, le dossier n'est pas un package et l'import échoue.
-        * ``round(2.5)`` renvoie ``2`` et non ``3`` : à égalité, Python arrondit vers l'entier pair.
-        * ``round()`` calcule une nouvelle valeur ; ``:.2f`` ne change que l'affichage, la variable garde toutes ses décimales.
 
     .. carte:: Arrondir ou tronquer
 
