@@ -824,7 +824,6 @@ Vous êtes chargé de développer un programme de facturation pour une entrepris
     Vous savez maintenant comment utiliser des modules intégrés et leurs fonctions afin d'enrichir vos programmes tout en apprenant à formater les dates et les nombres pour un affichage plus lisible.
 .. FIN GROUPE
 
-.. MASQUER
 .. slide::
 ✅ Récapitulatif de Chapitre
 ----------------------------
@@ -982,7 +981,6 @@ Vous êtes chargé de développer un programme de facturation pour une entrepris
         +---------------------+---------------+---------------+
 
         ``round(x, n)`` arrondit à ``n`` décimales. ``ceil`` monte toujours, ``floor`` descend toujours, ``trunc`` coupe la partie décimale : sur un nombre négatif, descendre et couper ne mènent pas au même entier.
-.. FIN MASQUER
 
 
 
