@@ -864,11 +864,16 @@ Vous êtes chargé de développer un programme de facturation pour une entrepris
 
         .. code-block:: bash
 
+            # Installer
             pip install numpy
+            # Mettre à jour
             pip install --upgrade numpy
+            # Désinstaller
             pip uninstall numpy
+            # Lister les modules
+            pip list
 
-        Installer, mettre à jour, désinstaller, dans le terminal — pas dans le programme.
+        Dans le terminal, jamais dans le programme.
 
     .. carte:: Écrire son propre module
 
@@ -909,7 +914,11 @@ Vous êtes chargé de développer un programme de facturation pour une entrepris
             "{}, {} ans".format(nom, age)
             f"{nom}, {age} ans"
 
-        Avec ``%``, ``%s`` attend un texte, ``%d`` un entier et ``%f`` un décimal. Les trois écritures donnent la même chaîne : la f-string est la plus courte et la plus lisible, c'est celle du cours à partir d'ici.
+        * ``%s`` Un texte
+        * ``%d`` Un entier
+        * ``%f`` Un décimal
+
+        Les marqueurs de ``%`` annoncent un type. Les trois écritures donnent la même chaîne : la f-string est la plus courte et la plus lisible, c'est celle du cours à partir d'ici.
 
     .. carte:: Décimales et pourcentages
 
@@ -932,18 +941,20 @@ Vous êtes chargé de développer un programme de facturation pour une entrepris
         .. code-block:: python
 
             f"{'Produit':<9}{'Prix':>7}"
-            f"{'Pommes':<9}{1.23:>7.2f}"
+            f"{'Pommes':<9}{1.5:>7.2f}"
+            f"{'Chocolat':<9}{12.9:>7.2f}"
 
         .. code-block:: text
 
             Produit     Prix
-            Pommes      1.23
+            Pommes      1.50
+            Chocolat   12.90
 
         * ``<`` Aligné à gauche
         * ``>`` Aligné à droite
         * ``^`` Centré
 
-        Le nombre qui suit est la largeur de la colonne.
+        La largeur suit le signe : 9 pour le nom, 7 pour le prix.
 
     .. carte:: Pièges à éviter
 
