@@ -74,7 +74,7 @@ Ce jeu est **l'inverse du juste prix** (Exercice 6) : cette fois, c'est l'utilis
     * Si l'utilisateur devine une lettre déjà proposée, le programme doit l'informer.
     * Le programme doit indiquer après chaque tentative si la lettre est correcte ou incorrecte.
     * À la fin du jeu, le programme doit afficher si l'utilisateur a gagné ou perdu, et révéler le mot complet si nécessaire.
-    * Si une lettre choisie à plusieurs reprise par l’utilisateur est incorrecte, le nombre de tentatives restentes à jouer ne diminue qu’une seule fois.
+    * Si une lettre choisie à plusieurs reprises par l’utilisateur est incorrecte, le nombre de tentatives restantes à jouer ne diminue qu’une seule fois.
 
 .. slide::
 .. GROUPE A
@@ -137,7 +137,7 @@ Ce jeu est **l'inverse du juste prix** (Exercice 6) : cette fois, c'est l'utilis
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 .. FIN GROUPE
 
-**Consigne** : Vous devez écrire un programme en Python pour résoudre un carré magique d'ordre n saisi au clavier par l'utilisateur et afficher la solution.
+**Consigne** : Vous devez écrire un programme en Python pour résoudre un carré magique d'ordre n **impair** saisi au clavier par l'utilisateur et afficher la solution. Si l'ordre saisi est pair, le programme affiche un message d'erreur.
 
 **Règles du Carré Magique** :
 .. discoverList::
@@ -188,7 +188,7 @@ Ce jeu est **l'inverse du juste prix** (Exercice 6) : cette fois, c'est l'utilis
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 .. FIN GROUPE
 
-**Consigne** : Implémentez un jeu d'échecs, permettant à deux joueurs de déplacer leurs pièces à tour de rôle, en saisissant au clavier les coups à jouer. Le jeu doit afficher un échiquier avec les pièces blanches en bas et les pièces noires en haut, comme dans une véritable partie d'échecs. Vous pouvez coloriser les affichage en utilisant `Colorama <https://pypi.org/project/colorama/>`_ (qui s’installe avec ``pip install colorama``). Par exemple, vous pouvez utiliser la couleur rouge pour les pièces noires.
+**Consigne** : Implémentez un jeu d'échecs, permettant à deux joueurs de déplacer leurs pièces à tour de rôle, en saisissant au clavier les coups à jouer. Le jeu doit afficher un échiquier avec les pièces blanches en bas et les pièces noires en haut, comme dans une véritable partie d'échecs. Vous pouvez coloriser les affichages en utilisant `Colorama <https://pypi.org/project/colorama/>`_ (qui s’installe avec ``pip install colorama``). Par exemple, vous pouvez utiliser la couleur rouge pour les pièces noires.
 
 **Règles du Jeu d'Echecs "Simple"** :  
 Le programme ne prend pas en compte toutes les règles du jeu d'échecs. Par exemple :
@@ -202,6 +202,7 @@ Le programme ne prend pas en compte toutes les règles du jeu d'échecs. Par exe
     .. discoverList::
         * Le plateau doit être initialisé avec les pièces blanches placées sur les deux premières rangées (lignes 1 et 2) et les pièces noires sur les deux dernières rangées (lignes 7 et 8).
         * Chaque case du plateau est représentée par une clé (comme a1, b2, etc.), et les pièces sont modélisées par des chaînes de caractères (ex: 'Pion_blanc' pour un pion blanc, 'Tour_noire' pour une tour noire).
+        * À l'affichage, chaque pièce est représentée par une lettre : T (tour), C (cavalier), F (fou), D (dame, ou reine), R (roi) et P (pion).
         * À chaque tour, le programme demande au joueur de saisir la position de départ et la position d'arrivée d'une pièce.
         * Le programme vérifie si la position de départ contient une pièce appartenant au joueur en cours (blanc ou noir), si le mouvement ne capture pas une pièce de son propre camp, et si la destination est une case valide.
         * Si le mouvement est valide, la pièce est déplacée sur le plateau, et c'est au tour de l'autre joueur de jouer.
@@ -211,28 +212,28 @@ Le programme ne prend pas en compte toutes les règles du jeu d'échecs. Par exe
 **Résultat attendu** :
 .. code-block::
     >> Plateau d échecs:
-    >> T C F R R F C T
+    >> T C F D R F C T
     >> P P P P P P P P
     >> . . . . . . . .
     >> . . . . . . . .
     >> . . . . . . . .
     >> . . . . . . . .
     >> P P P P P P P P
-    >> T C F R R F C T
+    >> T C F D R F C T
  
     >> Tour du joueur blanc.
     >> Entrez la position de départ (ex : e2) : e2
     >> Entrez la position d arrivée (ex : e4) : e4
  
     >> Plateau d échecs:
-    >> T C F R R F C T
+    >> T C F D R F C T
     >> P P P P P P P P
+    >> . . . . . . . .
     >> . . . . . . . .
     >> . . . . P . . .
     >> . . . . . . . .
-    >> . . . . . . . .
     >> P P P P . P P P
-    >> T C F R R F C T
+    >> T C F D R F C T
 
     >> Tour du joueur noir.
     >> Entrez la position de départ (ex : e2) : e

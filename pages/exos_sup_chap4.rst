@@ -33,7 +33,7 @@ Créer un programme de gestion de budget personnel permettant de simuler les rev
     - ``generer_revenus()`` :
         - Retourne un revenu mensuel aléatoire compris entre 2000€ et 5000€.
     - ``generer_depenses()`` :
-        - Retourne une liste de dépenses aléatoires comprenant des catégories telles que le loyer, la nourriture, le transport et les loisirs. Chaque dépense doit avoir un montant aléatoire compris entre 100€ et 1500€.
+        - Retourne une liste de dépenses aléatoires, sous forme de couples ``(catégorie, montant)`` : le loyer, la nourriture, le transport et les loisirs. Chaque dépense doit avoir un montant aléatoire compris entre 100€ et 1500€.
     - ``calculer_solde(revenus, depenses)`` :
         - Calcule le solde mensuel en soustrayant la somme totale des dépenses du revenu.
     - ``afficher_resume_financier(revenus, depenses, solde)`` :
@@ -63,6 +63,7 @@ Créer un programme de gestion de budget personnel permettant de simuler les rev
 **Conseils** :
 
 - Utilisez ``random.uniform()`` pour générer des montants avec des valeurs décimales.
+- ``strftime("%B")`` donne le nom du mois en anglais : pour l'afficher en français, utilisez une liste des douze mois et le numéro du mois (``date.month``).
 - Employez ``math.ceil()``, ``math.floor()`` et ``round()`` pour tester différentes méthodes d'arrondi si nécessaire.
 - Organisez le code pour assurer une lisibilité optimale.
 
@@ -91,10 +92,10 @@ Dans cet exercice, vous allez créer un programme de simulation de navigation ro
 
     - ``initialiser_grille()`` :
         - Crée et retourne une grille 10x10 remplie de caractères vides ``"."``.
-    - ``placer_obstacles(grille, nombre_obstacles)`` :
-        - Place un nombre donné d'obstacles ``"#"`` de manière aléatoire sur la grille sans chevaucher la position de départ du robot ni l'objectif.
     - ``placer_robot_et_objectif(grille)`` :
         - Place le robot ``"R"`` au coin supérieur gauche de la grille et l'objectif ``"X"`` à une position aléatoire de la grille.
+    - ``placer_obstacles(grille, nombre_obstacles)`` :
+        - Place un nombre donné d'obstacles ``"#"`` de manière aléatoire sur la grille sans chevaucher la position de départ du robot ni l'objectif.
     - ``afficher_grille(grille)`` :
         - Affiche la grille sous un format lisible pour suivre l'état de la simulation.
     - ``calculer_distance(robot, objectif)`` :
@@ -107,7 +108,7 @@ Dans cet exercice, vous allez créer un programme de simulation de navigation ro
     **Conditions de déplacement du robot** :
 
     - Le robot peut se déplacer dans les quatre directions : haut, bas, gauche, droite.
-    - Si le robot rencontre un obstacle, il doit recalculer sa trajectoire.
+    - Si le robot rencontre un obstacle, il doit recalculer sa trajectoire. Gardez en mémoire les cases déjà visitées, pour qu'il ne fasse pas indéfiniment des allers-retours devant un obstacle.
     - Implémentez un système basique de prise de décision pour choisir le meilleur mouvement possible à chaque étape.
 
 **Étapes détaillées** :
@@ -116,8 +117,8 @@ Dans cet exercice, vous allez créer un programme de simulation de navigation ro
     **Étape 1 : Initialisation de la grille**
     
     - Implémentez ``initialiser_grille()`` pour créer une grille 10x10 vide.
-    - Implémentez ``placer_obstacles()`` pour ajouter des obstacles de manière aléatoire sur la grille.
     - Implémentez ``placer_robot_et_objectif()`` pour positionner le robot et l'objectif.
+    - Implémentez ``placer_obstacles()`` pour ajouter ensuite des obstacles de manière aléatoire sur les cases restées libres.
 
 .. step::
     **Étape 2 : Déplacement et logique du robot**

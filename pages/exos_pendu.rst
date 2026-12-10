@@ -33,10 +33,10 @@ Dans cet exercice, vous allez développer une version avancée du jeu du pendu. 
 
     - Coordonne les différents modules du programme.
     - Affiche un menu principal permettant :
-        - De choisir un niveau de difficulté.
         - De lancer une nouvelle partie.
         - D'afficher les scores des joueurs.
-    - Demande le nom du joueur au début.
+        - De quitter.
+    - Au lancement d'une nouvelle partie, demande le nom du joueur puis le niveau de difficulté.
     - Affiche le score final une fois la partie terminée.
 
 .. step::
@@ -106,6 +106,9 @@ Dans cet exercice, vous allez développer une version avancée du jeu du pendu. 
         >> Choix : 1 
         >> Mot à deviner : _ _ _ _ _ 
         >> Entrez une lettre : a 
+        >> Mot à deviner : a _ _ _ _ 
+        >> Nombre de tentatives restantes : 10 
+        >> Entrez une lettre : z 
         >> Mot à deviner : a _ _ _ _ 
         >> Nombre de tentatives restantes : 9 
 

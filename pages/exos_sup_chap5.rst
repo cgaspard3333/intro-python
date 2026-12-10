@@ -8,10 +8,10 @@ Sur cette page se trouvent des exercices supplémentaires pour vous entraîner. 
     * Difficile : 🌶️
 
 .. GROUPE A
-🍀 Exercice Sup. 13 : Résolution d’un système de n équation à n inconnues
+🍀 Exercice Sup. 13 : Résolution d’un système de n équations à n inconnues
 ---------------------------------------------------------------
 .. GROUPE B
-🍀 Exercice Sup. 16 : Résolution d’un système de n équation à n inconnues
+🍀 Exercice Sup. 16 : Résolution d’un système de n équations à n inconnues
 ---------------------------------------------------------------
 .. FIN GROUPE
 
@@ -19,16 +19,16 @@ Soit un système de n équations linéaires à n inconnues, représenté sous la
 .. math::
     A \cdot X = B
 
-Vous devez écrire un programme en Python qui permet de résoudre ce système d’équations pour trouver les ``n`` inconnues. Pour cela, il faudra demander à l’utilisateur de saisir la valeur de ``n`` et les coefficients de chacune des ``n`` variables pour chacune des ``n`` équations ainsi que le résultat de chaque équations. À la fin, le programme doit afficher la valeur de chaque variable arrondie à deux chiffres après la virgule.  
+Vous devez écrire un programme en Python qui permet de résoudre ce système d’équations pour trouver les ``n`` inconnues. Pour cela, il faudra demander à l’utilisateur de saisir la valeur de ``n`` et les coefficients de chacune des ``n`` variables pour chacune des ``n`` équations ainsi que le résultat de chaque équation. À la fin, le programme doit afficher la valeur de chaque variable arrondie à deux chiffres après la virgule.  
 
-**Remarque** : Il faut également traiter le cas où la matrice $$A$$ n’est pas carrée.
+**Remarque** : Il faut également traiter le cas où la matrice $$A$$ n’est pas inversible (le système n'a alors pas de solution unique).
 
 **Astuces**
 .. spoiler::
     - $$A$$ est une matrice ``n×n`` contenant les coefficients du système.
     - $$X$$ est un vecteur colonne contenant les ``n`` inconnues.
     - $$B$$ est un vecteur colonne contenant les résultats des équations.
-    - Cherchez comment faire un produit scalaire et calculer l’inverse d’une matrice avec ``numpy``.. 
+    - Cherchez comment faire un produit scalaire et calculer l’inverse d’une matrice avec ``numpy``. 
 
 **Exemple de résultat attendu** :
 .. spoiler::
@@ -79,7 +79,7 @@ Dans ce jeu, un joueur choisit 6 numéros distincts parmi les 49 disponibles. Un
 .. step::
     Pour chaque joueur, comparez ses numéros avec ceux du tirage gagnant et calculez combien de numéros il a correctement devinés (0, 1, 2, ... 6).
 .. step::
-    Affichez la probabilité d’obtenir 1, 2, 3, ..., 6 numéros corrects (par exemple, indiquez combien de joueurs parmi les 1000 ont obtenu 1 numéro correct, combien en ont obtenu 2 numéros, etc.)."
+    Affichez, pour 0, 1, 2, ..., 6 numéros corrects, la proportion des 1000 joueurs qui les ont obtenus (en pourcentage) : c'est une estimation de la probabilité de chaque résultat.
 
 **Exemple de résultat attendu**
 .. spoiler::
@@ -140,17 +140,17 @@ La matrice \( P \) est une matrice carrée où chaque ligne \( i \) représente 
 
     .. math::
 
-    P = \begin{bmatrix}
-    0.2 & 0.5 & 0.3 \\
-    0.1 & 0.6 & 0.3 \\
-    0.4 & 0.3 & 0.3
-    \end{bmatrix}
+        P = \begin{bmatrix}
+        0.2 & 0.5 & 0.3 \\
+        0.1 & 0.6 & 0.3 \\
+        0.4 & 0.3 & 0.3
+        \end{bmatrix}
 
     et \( N = 100 \), le programme doit :
 
     - Simuler les déplacements du robot pendant 100 étapes.
     - Afficher combien de fois chaque salle a été visitée.
-    - Estimer les probabilités stationnaires après \( M = 10,000 \) étapes.
+    - Estimer les probabilités stationnaires après \( M = 10\,000 \) étapes.
 
 **Exemple de résultat attendu** :
 .. spoiler::
@@ -190,7 +190,7 @@ La matrice \( P \) est une matrice carrée où chaque ligne \( i \) représente 
 **Consigne** : Ces questions prolongent l'Exercice 14. Comme dans celui-ci, n'utilisez pas de boucle ``for`` ou ``while``, appelez ``numpy.random.seed(42)`` une seule fois au début de votre programme, et consultez la documentation de ``numpy`` pour trouver les fonctions nécessaires.
 
 .. step:: reset
-    Créer un array 2D de taille (6, 6) dont chaque ligne contient les nombres entiers allant de 0 à 5. Créer ensuite un array 2D aléatoire de taille (10, 10), puis échanger ses lignes 3 et 6.
+    Créer un array 2D de taille (6, 6) dont chaque ligne contient les nombres entiers allant de 0 à 5. Créer ensuite un array 2D aléatoire de taille (10, 10), puis échanger ses 3ᵉ et 6ᵉ lignes (indices 2 et 5).
 
 .. step::
     Créer un array et le rendre immuable (non modifiable).
@@ -246,6 +246,22 @@ Une image en noir et blanc est un array 2D : la case de la ligne ``i`` et de la 
         >> ...#########...
         >> ....#######....
         >> .......#.......
+        >> ...............
+        >> Retourné de haut en bas :
+        >> ...............
+        >> .......#.......
+        >> ....#######....
+        >> ...#########...
+        >> ..#########....
+        >> ..########.....
+        >> ..#######......
+        >> .#######.......
+        >> ..#####........
+        >> ..####.........
+        >> ..###..........
+        >> ...#...........
+        >> ...............
+        >> ...............
         >> ...............
         >> Pixels allumés : 785349
         >> Estimation de pi : 3.1414

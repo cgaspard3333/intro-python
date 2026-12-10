@@ -81,7 +81,7 @@ Remplissez un fichier texte (``notes.txt``) avec les notes obtenues par des étu
 
     - Créez un fichier texte nommé ``data.txt`` contenant une liste triée de nombres séparés par des virgules. Par exemple : ``1,3,5,7,9,11,13,15,17,19,21,23,25,27,29,31``
 
-- Si le fichier ``data.txt`` n'existe pas, votre programme devra le créer avec un contenu par défaut (par exemple, une liste triée de nombres entre 1 et 100).
+    - Si le fichier ``data.txt`` n'existe pas, votre programme devra le créer avec un contenu par défaut (par exemple, une liste triée de nombres entre 1 et 100).
 
 .. step::
     **Lecture des données**
@@ -121,7 +121,7 @@ Remplissez un fichier texte (``notes.txt``) avec les notes obtenues par des étu
     Par exemple, une liste avec des valeurs fortement dispersées :  
     ``1, 10, 100, 1000, 10000, 100000``
 
-    - Expliquez pourquoi, pour chercher un nombre proche de la fin de la liste, la recherche par interpolation est plus rapide.  
+    - Expliquez pourquoi, sur cette liste, la recherche par interpolation trouve ``100000`` (le dernier nombre) en moins d'itérations que la recherche dichotomique.  
     Expliquer aussi dans quel cas la recherche par dichotomie est plus efficace.
 
 **Exemple de résultat attendu** :
@@ -208,7 +208,7 @@ Implémentez un jeu interactif de Nim où deux joueurs (humains ou un humain con
         >> Pile 3: ||| (3)
 
         >> C'est au tour du joueur 2.
-        >> L'ordinateur retire 1 objets de la pile 1.
+        >> L'ordinateur retire 1 objet(s) de la pile 1.
 
         >> État actuel des piles :
         >> Pile 1: |||| (4)
@@ -229,7 +229,7 @@ Implémentez un jeu interactif de Nim où deux joueurs (humains ou un humain con
 
 Implémentez un programme qui permet de crypter et de décrypter des messages en utilisant différentes clés de chiffrement. Les messages cryptés et décryptés seront enregistrés dans des fichiers, et le programme proposera une gestion dynamique des clés utilisées. Le cryptage est un processus visant à rendre un message illisible afin de le protéger. Le décryptage permet de retrouver le message original grâce à une clé.
 
-Dans cet exercice, vous utiliserez essentiellement le chiffrement par décalage ASCII, une méthode où chaque caractère est décalé d'un certain nombre de positions dans la table ASCII, déterminé par une clé. Par exemple, si la clé est ``3``, le caractère ``A`` devient ``D``, et ``Z`` revient à ``C`` grâce à un effet circulaire.
+Dans cet exercice, vous utiliserez essentiellement le chiffrement par décalage, une méthode où chaque lettre est décalée d'un certain nombre de positions dans l'alphabet, déterminé par une clé (on s'appuie sur les codes ASCII des lettres, obtenus avec ``ord()`` et ``chr()``). Par exemple, si la clé est ``3``, la lettre ``A`` devient ``D``, et ``Z`` revient à ``C`` grâce à un effet circulaire : après ``Z``, on repart au début de l'alphabet.
 
 Votre programme doit permettre à l’utilisateur d’interagir avec les messages et les clés, et d’enregistrer les résultats dans des fichiers spécifiques. Vous devrez gérer les clés via un fichier ``cles.txt``, les messages cryptés dans ``message_crypte.txt`` et les messages décryptés dans ``message_decrypte.txt``.
 
@@ -267,8 +267,8 @@ Le programme devra inclure les fonctionnalités suivantes :
         >> 6. Afficher l'historique
         >> 7. Quitter
         >> Entrez votre choix : 2
-        >> Entrez une nouvelle clé (nombre entier) : 3
-        >> Clé 3 ajoutée.
+        >> Entrez une nouvelle clé (nombre entier) : 7
+        >> Clé 7 ajoutée.
  
         >> === MENU PRINCIPAL ===
         >> 1. Afficher les clés disponibles
@@ -288,7 +288,7 @@ Le programme devra inclure les fonctionnalités suivantes :
         >> Clés disponibles :
         >> 1. 3
         >> 2. 5
-        >> 3. 3
+        >> 3. 7
         >> Entrez le numéro de la clé à utiliser : 1
  
         >> Choisissez le type de cryptage:
@@ -313,7 +313,7 @@ Le programme devra inclure les fonctionnalités suivantes :
         >> Clés disponibles :
         >> 1. 3
         >> 2. 5
-        >> 3. 3
+        >> 3. 7
         >> Entrez le numéro de la clé à utiliser : 1
  
         >> Choisissez le type de décryptage:
@@ -321,6 +321,7 @@ Le programme devra inclure les fonctionnalités suivantes :
         >> 2. Chiffrement par substitution
         >> 3. Chiffrement par transposition
         >> 4. Chiffrement XOR
+        >> 5. Chiffrement asymétrique
         >> Entrez votre choix : 1
         >> Message décrypté enregistré dans message_decrypte.txt.
  

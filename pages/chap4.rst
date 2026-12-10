@@ -340,7 +340,7 @@ Dans cet exercice, vous allez créer un simulateur de statistiques sportives pou
     Détails des fonctions dans ``match.py``
 
         - ``simuler_match() -> dict[str, int]`` : simule un match pour une équipe.
-            * Génére un nombre aléatoire de buts entre 0 et 5 pour l’équipe.
+            * Génère un nombre aléatoire de buts entre 0 et 5 pour l’équipe.
             * Génére des statistiques aléatoires de possession (entre 40% et 60%), de tirs (entre 5 et 20), et de passes réussies (entre 70% et 90%).
         La fonction retourne un dictionnaire de statistiques (buts, possession, tirs, passes réussies).
 
@@ -400,8 +400,8 @@ Dans cet exercice, vous allez créer un simulateur de statistiques sportives pou
 **Résultat attendu :**
 
 .. code-block:: bash
-    >> --- Informations de l équipe ---
-    >> Nom de l équipe : Les Scarabés du Brésil
+    >> --- Informations de l'équipe ---
+    >> Nom de l'équipe : Les Scarabés du Brésil
     >> Nombre de joueurs : 5
     >> Liste des joueurs :
     >> - Alice
@@ -764,7 +764,7 @@ Vous êtes chargé de développer un programme de facturation pour une entrepris
 ✏️ Exercice 13 : Un bulletin météo très aléatoire
 ------------------------------------------------
 
-**Objectif** : Dans cet exercice, vous allez créer un simulateur de bulletin météo qui génère aléatoirement des prévisions météorologiques pour la journée actuelle, en utilisant les bibliothèques ``random``, ``math``, et ``datetime``. Vous simulerez des informations comme la température, la vitesse du vent, les précipitations et l'heure du lever et coucher de soleil.
+**Objectif** : Dans cet exercice, vous allez créer un simulateur de bulletin météo qui génère aléatoirement des prévisions météorologiques pour la journée actuelle, en utilisant les bibliothèques ``random`` et ``datetime``. Vous simulerez des informations comme la température, la vitesse du vent, les précipitations et l'heure du lever et coucher de soleil.
 
 **Consignes** :
 .. slide::

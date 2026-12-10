@@ -525,7 +525,7 @@ Pour éviter les erreurs, vérifiez si un fichier existe avant de le lire ou de 
     Dans un premier temps, utilisez l'explorateur de fichiers pour créer un dossier nommé ``Exercice17`` et définissez le comme répertoire de travail dans VSCode (``Fichier > Ouvrir un dossier``).
 
 .. step::
-    Depuis l'interface de VSCode, créer l'aborescence de fichiers suivante :
+    Depuis l'interface de VSCode, créer l'arborescence de fichiers suivante :
 
     .. code-block:: bash
         .                 # Répertoire de travail (Exercice17/)
@@ -544,7 +544,7 @@ Pour éviter les erreurs, vérifiez si un fichier existe avant de le lire ou de 
     Dans un premier temps, utilisez l'explorateur de fichiers pour créer un dossier nommé ``Exercice16`` et définissez le comme répertoire de travail dans VSCode (``Fichier > Ouvrir un dossier``).
 
 .. step::
-    Depuis l'interface de VSCode, créer l'aborescence de fichiers suivante :
+    Depuis l'interface de VSCode, créer l'arborescence de fichiers suivante :
 
     .. code-block:: bash
         .                 # Répertoire de travail (Exercice16/)
@@ -570,7 +570,7 @@ Pour éviter les erreurs, vérifiez si un fichier existe avant de le lire ou de 
 Vous pouvez utiliser ``os`` ou ``pathlib`` à votre convenance. 
 
 .. note::
-    Utilisez la documentation des modules ``os`` et ``pathlib`` sur internet pour vous aider. **Une partie des fonctions et méthodes à utiliser ne sont pas présentées dans le cour**s. 
+    Utilisez la documentation des modules ``os`` et ``pathlib`` sur internet pour vous aider. **Une partie des fonctions et méthodes à utiliser ne sont pas présentées dans le cours**. 
 
 .. GROUPE A
 **Exercice 17.1** : Lister et identifier les fichiers et dossiers
@@ -644,11 +644,19 @@ ou encore
     Si le fichier est trouvé, affichez son chemin absolu; sinon, indiquez qu’il n’existe pas.
 
 **Exemples de résultat attendu** :
+.. GROUPE A
 .. code-block:: text
 
     >> Entrez le nom du fichier à rechercher : logs_28-11-2024.txt
     >> Entrez le dossier de recherche : .
-    >> Fichier trouvé : ./data/logs/logs_28-11-2024.txt
+    >> Fichier trouvé : /home/user/Exercice17/data/logs/logs_28-11-2024.txt
+.. GROUPE B
+.. code-block:: text
+
+    >> Entrez le nom du fichier à rechercher : logs_28-11-2024.txt
+    >> Entrez le dossier de recherche : .
+    >> Fichier trouvé : /home/user/Exercice16/data/logs/logs_28-11-2024.txt
+.. FIN GROUPE
 
 ou encore
 
@@ -747,12 +755,12 @@ ou encore
 .. FIN GROUPE
 
 .. step:: reset
-    Demandez à l’utilisateur le chemin du fichier à copier et le chemin de destination.
+    Demandez à l’utilisateur le chemin du fichier à copier et le chemin du fichier de destination (sa copie).
 
 .. step::
     Vérifiez si le fichier source existe :
 
-        - S’il existe, copiez-le dans le dossier de destination et affichez un message de confirmation.
+        - S’il existe, copiez-le vers ce chemin de destination et affichez un message de confirmation.
         - S’il n’existe pas, affichez un message indiquant que le fichier n’existe pas.
 
 .. step::

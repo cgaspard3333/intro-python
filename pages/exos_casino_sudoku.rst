@@ -33,7 +33,7 @@ Pour terminer ce chapitre, deux exercices plus conséquents qui mobilisent tout 
 * Le joueur peut parier un montant et choisir entre :
     * Parier sur une couleur : rouge ou noir.
     * Parier sur un nombre : entre 0 et 36.
-* Un nombre aléatoire entre 0 et 36 est tiré par la roulette.
+* Un nombre aléatoire entre 0 et 36 est tiré par la roulette. Le 0 est vert : il n'est ni rouge ni noir, un pari sur une couleur est donc perdu s'il sort.
 * Si le joueur parie sur la bonne couleur, il double sa mise.
 * Si le joueur parie sur le bon nombre, il gagne 35 fois sa mise.
 * Si le pari est perdu, la mise est déduite de l'argent du joueur.
@@ -49,6 +49,7 @@ Pour terminer ce chapitre, deux exercices plus conséquents qui mobilisent tout 
 * Le joueur gagne s'il a un meilleur score que le croupier sans dépasser 21.
 * Si le joueur dépasse 21, il perd automatiquement.
 * En cas de victoire, le joueur récupère le double de sa mise.
+* En cas d'égalité avec le croupier, le joueur récupère simplement sa mise.
 
 .. step::
 **Etape 4 : Fin du jeu**
