@@ -381,6 +381,124 @@ Imaginons une classe parent ``Animal`` et une classe enfant ``Chien``.
         >> Léo fait un bruit.
         >> Rex aboie.
 
+.. GROUPE A
+.. slide::
+7.3 Compléter une méthode du parent avec ``super()``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Une classe enfant peut **redéfinir** une méthode du parent, comme ``parler`` ci-dessus. Mais souvent, on veut seulement **compléter** ce que fait le parent : on appelle alors sa méthode avec ``super()``, puis on ajoute ce qui est propre à l'enfant. C'est déjà ce que fait ``super().__init__(nom)`` dans le constructeur.
+
+.. warning::
+    Exemple :
+    .. code-block:: python
+
+        class Animal:
+            def __init__(self, nom: str) -> None:
+                self.nom = nom
+
+            def decrire(self) -> str:
+                return f"Je m'appelle {self.nom}"
+
+        class Chien(Animal):
+            def __init__(self, nom: str, race: str) -> None:
+                super().__init__(nom)  # le parent s'occupe du nom
+                self.race = race       # l'enfant ajoute la race
+
+            def decrire(self) -> str:
+                return super().decrire() + f" et je suis un {self.race}"
+
+        rex = Chien("Rex", "labrador")
+        print(rex.decrire())
+
+        >> Je m'appelle Rex et je suis un labrador
+
+.. slide::
+7.4 Le polymorphisme
+~~~~~~~~~~~~~~~~~~~~
+.. note::
+    Le **polymorphisme** permet d'appeler la même méthode sur des objets de classes différentes : chaque objet exécute **sa propre version** de la méthode. Le code qui appelle la méthode n'a pas besoin de connaître la classe exacte de l'objet.
+
+.. warning::
+    Exemple :
+    .. code-block:: python
+
+        class Animal:
+            def __init__(self, nom: str) -> None:
+                self.nom = nom
+
+            def parler(self) -> None:
+                print(f"{self.nom} fait un bruit.")
+
+        class Chien(Animal):
+            def parler(self) -> None:
+                print(f"{self.nom} aboie.")
+
+        class Chat(Animal):
+            def parler(self) -> None:
+                print(f"{self.nom} miaule.")
+
+        animaux = [Chien("Rex"), Chat("Mimi"), Animal("Léo")]
+        for animal in animaux:
+            animal.parler()  # chaque objet utilise sa propre version de parler
+
+        >> Rex aboie.
+        >> Mimi miaule.
+        >> Léo fait un bruit.
+
+Ici, ``Chien`` et ``Chat`` n'ont pas de constructeur : ils utilisent celui de ``Animal``, dont ils héritent.
+
+.. slide::
+7.5 Tester la classe d'un objet avec ``isinstance``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+La fonction ``isinstance(objet, Classe)`` renvoie ``True`` si l'objet est une instance de cette classe **ou de l'une de ses classes enfants** : un chien est donc aussi un animal.
+
+.. warning::
+    Exemple (avec les classes de l'exemple précédent) :
+    .. code-block:: python
+
+        rex = Chien("Rex")
+        print(isinstance(rex, Chien))
+        print(isinstance(rex, Animal))
+        print(isinstance(rex, Chat))
+
+        >> True
+        >> True
+        >> False
+
+.. note::
+    Préférez le polymorphisme à une suite de ``if isinstance(...)`` : ``isinstance`` sert surtout quand une action n'a de sens que pour certaines classes.
+
+.. slide::
+7.6 Des objets qui contiennent des objets
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Un attribut peut contenir un autre objet, ou une liste d'objets : on parle de **composition**. Par exemple, un refuge contient des animaux.
+
+.. warning::
+    Exemple (avec les classes de l'exemple précédent) :
+    .. code-block:: python
+
+        class Refuge:
+            def __init__(self, nom: str) -> None:
+                self.nom = nom
+                self.animaux = []  # une liste d'objets Animal
+
+            def accueillir(self, animal: Animal) -> None:
+                self.animaux.append(animal)
+
+            def faire_parler(self) -> None:
+                for animal in self.animaux:
+                    animal.parler()
+
+        refuge = Refuge("Les Pattes Douces")
+        refuge.accueillir(Chien("Rex"))
+        refuge.accueillir(Chat("Mimi"))
+        refuge.faire_parler()
+
+        >> Rex aboie.
+        >> Mimi miaule.
+
+L'héritage exprime une relation « est un » (un chien **est un** animal) ; la composition exprime une relation « a un » (un refuge **a des** animaux).
+.. FIN GROUPE
+
 .. slide::
 .. GROUPE A
 ✏️ Exercice 20 : Classe Personne
@@ -423,14 +541,10 @@ Imaginons une classe parent ``Animal`` et une classe enfant ``Chien``.
 .. step::
     Affichez la distance totale parcourue après plusieurs appels à ``avancer``.
 
-.. slide::
-.. GROUPE A
-✏️ Exercice 22 : Gestion d’une bibliothèque
----------------------------------------------
 .. GROUPE B
+.. slide::
 ✏️ Exercice 19 : Gestion d’une bibliothèque
 ---------------------------------------------
-.. FIN GROUPE
 
 .. step:: reset
     Créez une classe ``Livre`` avec les attributs ``titre``, ``auteur`` et ``disponible`` (booléen).
@@ -443,13 +557,8 @@ Imaginons une classe parent ``Animal`` et une classe enfant ``Chien``.
     Testez en créant plusieurs livres et en appelant ces méthodes.
 
 .. slide::
-.. GROUPE A
-✏️ Exercice 23 : Classe Compte Bancaire
-----------------------------------------
-.. GROUPE B
 ✏️ Exercice 20 : Classe Compte Bancaire
 ----------------------------------------
-.. FIN GROUPE
 
 .. step:: reset
     Créez une classe ``CompteBancaire`` avec :
@@ -464,10 +573,11 @@ Imaginons une classe parent ``Animal`` et une classe enfant ``Chien``.
         - ``afficher_solde`` pour afficher le solde actuel.
 .. step::
     Testez la classe avec plusieurs opérations.
+.. FIN GROUPE
 
 .. slide::
 .. GROUPE A
-✏️ Exercice 24 : Classe Employe avec variable de classe
+✏️ Exercice 22 : Classe Employe avec variable de classe
 -------------------------------------------------------
 .. GROUPE B
 ✏️ Exercice 21 : Classe Employe avec variable de classe
@@ -487,7 +597,7 @@ Imaginons une classe parent ``Animal`` et une classe enfant ``Chien``.
 
 .. slide::
 .. GROUPE A
-✏️ Exercice 25 : Usine de jouets
+✏️ Exercice 23 : Usine de jouets
 --------------------------------
 .. GROUPE B
 ✏️ Exercice 22 : Usine de jouets
@@ -524,6 +634,278 @@ Exemple de sortie attendue :
     >> Ceci est un jouet nommé Ferrari
     >> Vous conduisez Ferrari, elle peut aller jusqu'à 300 km/h !
 
+.. GROUPE A
+.. slide::
+✏️ Exercice 24 : Personnages de jeu
+-----------------------------------
+
+Dans cet exercice, vous allez créer les personnages d'un petit jeu de combat. Écrivez les classes dans un fichier ``personnages.py`` et le reste (fonction de combat et tests) dans un fichier ``main.py`` qui les importe : l'exercice suivant réutilisera ``personnages.py``.
+
+.. step:: reset
+    **La classe parent** : créez une classe ``Personnage`` avec :
+
+        - Un constructeur ``__init__(self, nom: str, pv: int, force: int)`` qui crée les attributs ``nom``, ``pv`` (points de vie), ``pv_max`` (les PV de départ) et ``force``.
+        - Une méthode ``__str__`` qui renvoie par exemple ``"Conan (46/60 PV)"``.
+        - ``est_vivant(self) -> bool`` : renvoie ``True`` si les PV sont strictement positifs.
+        - ``recevoir_degats(self, degats: int) -> None`` : retire les dégâts des PV, sans descendre sous 0, et affiche ``"[nom] perd [degats] PV, il lui en reste [pv]."``.
+        - ``attaquer(self, cible: "Personnage") -> None`` : affiche ``"[nom] attaque [nom de la cible]."``, puis inflige ``force`` dégâts à la cible.
+
+.. step::
+    **Le guerrier** : la classe ``Guerrier`` hérite de ``Personnage``. Son constructeur ne prend que le nom (60 PV, force 12) et ajoute un attribut ``armure`` qui vaut 4. Redéfinissez ``recevoir_degats`` : l'armure absorbe une partie des dégâts, mais le guerrier perd toujours au moins 1 PV. Affichez ``"L'armure de [nom] absorbe [x] dégâts."``, puis appelez la méthode du parent avec ``super()``.
+
+.. step::
+    **Le mage** : la classe ``Mage`` (50 PV, force 6) a un attribut ``mana`` qui vaut 30. Redéfinissez ``attaquer`` : tant qu'il lui reste au moins 10 de mana, le mage en dépense 10 pour lancer une boule de feu qui inflige 3 fois sa force (``"[nom] lance une boule de feu sur [cible] !"``). Sinon, il fait l'attaque normale du parent.
+
+.. step::
+    **L'archer** : la classe ``Archer`` (50 PV, force 8) compte ses tirs. Une attaque sur trois est un tir critique qui inflige le double de sa force (``"[nom] tire sur [cible] : tir critique !"``) ; les autres sont des attaques normales.
+
+.. step::
+    **Le combat** : dans ``main.py``, écrivez une fonction ``combat(a: Personnage, b: Personnage) -> Personnage`` qui fait combattre deux personnages tour par tour (``a`` attaque, puis ``b`` riposte s'il est encore vivant) jusqu'à ce que l'un d'eux tombe, et renvoie le gagnant. Cette fonction ne doit jamais tester la classe des personnages : grâce au polymorphisme, chacun attaque et encaisse à sa façon.
+
+.. step::
+    Créez un guerrier, un mage et un archer, affichez-les, puis faites combattre le guerrier et le mage. Essayez aussi les autres combinaisons.
+
+.. note::
+    Les guillemets de ``cible: "Personnage"`` sont nécessaires : à l'intérieur de la classe ``Personnage``, cette classe n'est pas encore entièrement définie.
+
+**Exemple de résultat attendu** :
+.. spoiler::
+    .. code-block:: text
+        >> Conan (60/60 PV)
+        >> Merlin (50/50 PV)
+        >> Robin (50/50 PV)
+        >>
+        >> === Conan (60/60 PV) contre Merlin (50/50 PV) ===
+        >> --- Tour 1 ---
+        >> Conan attaque Merlin.
+        >> Merlin perd 12 PV, il lui en reste 38.
+        >> Merlin lance une boule de feu sur Conan !
+        >> L'armure de Conan absorbe 4 dégâts.
+        >> Conan perd 14 PV, il lui en reste 46.
+        >> --- Tour 2 ---
+        >> Conan attaque Merlin.
+        >> Merlin perd 12 PV, il lui en reste 26.
+        >> Merlin lance une boule de feu sur Conan !
+        >> L'armure de Conan absorbe 4 dégâts.
+        >> Conan perd 14 PV, il lui en reste 32.
+        >> --- Tour 3 ---
+        >> Conan attaque Merlin.
+        >> Merlin perd 12 PV, il lui en reste 14.
+        >> Merlin lance une boule de feu sur Conan !
+        >> L'armure de Conan absorbe 4 dégâts.
+        >> Conan perd 14 PV, il lui en reste 18.
+        >> --- Tour 4 ---
+        >> Conan attaque Merlin.
+        >> Merlin perd 12 PV, il lui en reste 2.
+        >> Merlin attaque Conan.
+        >> L'armure de Conan absorbe 4 dégâts.
+        >> Conan perd 2 PV, il lui en reste 16.
+        >> --- Tour 5 ---
+        >> Conan attaque Merlin.
+        >> Merlin perd 12 PV, il lui en reste 0.
+        >> Conan remporte le combat !
+
+.. slide::
+✏️ Exercice 25 : Le Donjon
+--------------------------
+
+Pour terminer ce chapitre, vous allez écrire un petit jeu de rôle : votre héros traverse les salles d'un donjon, combat des monstres, ramasse des objets et doit vaincre le dragon qui garde la sortie. Ce programme réutilise les personnages de l'exercice 24 et mobilise tout le chapitre : héritage, ``super()``, polymorphisme, ``isinstance`` et composition.
+
+**Organisation des fichiers** :
+
+.. code-block:: bash
+    .                     # Répertoire de travail (Exercice25/)
+    │
+    ├── personnages.py    # Personnage, Heros, Guerrier, Mage, Archer
+    ├── monstres.py       # Monstre, Gobelin, Squelette, Dragon
+    ├── objets.py         # Objet, Potion, Arme, Armure
+    ├── lieux.py          # Salle, Donjon
+    └── main.py           # Création du héros et du donjon, boucle de jeu
+
+**Hiérarchie des classes** :
+
+.. code-block:: text
+    Personnage                 Objet
+    ├── Heros                  ├── Potion
+    │   ├── Guerrier           ├── Arme
+    │   ├── Mage               └── Armure
+    │   └── Archer
+    └── Monstre
+        ├── Gobelin
+        ├── Squelette
+        └── Dragon
+
+**Consignes** :
+
+.. step:: reset
+    **Les héros (``personnages.py``)** : reprenez le fichier ``personnages.py`` de l'exercice 24. Ajoutez une classe ``Heros`` qui hérite de ``Personnage``, et faites hériter ``Guerrier``, ``Mage`` et ``Archer`` de ``Heros`` au lieu de ``Personnage``. Un héros possède un attribut ``inventaire`` (une liste d'objets, vide au départ) et les méthodes :
+
+        - ``ramasser(self, objet: "Objet") -> None`` : ajoute l'objet à l'inventaire et affiche ``"[nom] ramasse : [objet]."``.
+        - ``afficher_inventaire(self) -> None`` : affiche les objets numérotés à partir de 1, ou ``"Inventaire vide."``.
+        - ``utiliser(self, numero: int) -> bool`` : utilise l'objet n° ``numero``. L'objet ne quitte l'inventaire que s'il a servi : la méthode renvoie alors ``True``, sinon ``False``.
+
+.. step::
+    **Les monstres (``monstres.py``)** : une classe ``Monstre`` hérite de ``Personnage`` et ajoute une méthode ``apparaitre(self) -> None`` qui affiche ``"[nom] surgit ! [monstre]"``. Ses classes enfants n'ont aucun paramètre :
+
+        - ``Gobelin`` (20 PV, force 5) : un monstre ordinaire, qui ne redéfinit rien.
+        - ``Squelette`` (20 PV, force 7) : la première fois que ses PV tombent à 0, il se relève avec 10 PV. Redéfinissez ``recevoir_degats`` en appelant d'abord la méthode du parent.
+        - ``Dragon`` (50 PV, force 10) : une attaque sur trois, il crache du feu et inflige le double de sa force.
+
+.. step::
+    **Les objets (``objets.py``)** : une classe ``Objet`` avec les attributs ``nom`` et ``description``, une méthode ``__str__`` qui renvoie par exemple ``"Potion (rend 30 PV)"``, et une méthode ``utiliser(self, heros: Heros) -> bool`` qui affiche que l'objet ne sert à rien et renvoie ``False``. Chaque classe enfant redéfinit ``utiliser`` et renvoie ``True`` quand l'objet a servi :
+
+        - ``Potion(soin: int = 30)`` : rend ``soin`` PV au héros, sans dépasser ses PV maximum.
+        - ``Arme(nom: str, bonus: int)`` : augmente la force du héros de ``bonus``.
+        - ``Armure(nom: str, bonus: int)`` : augmente l'armure du héros de ``bonus``. Seul un guerrier peut la porter (utilisez ``isinstance``) : pour les autres héros, elle est « trop lourde » et reste dans l'inventaire.
+
+.. step::
+    **Le donjon (``lieux.py``)** :
+
+        - ``Salle(nom: str, description: str, monstre: Monstre | None = None, objet: Objet | None = None)`` : une salle contient au plus un monstre et un objet. Sa méthode ``decrire(self) -> None`` affiche son nom et sa description.
+        - ``Donjon(salles: list[Salle])`` : le héros parcourt les salles dans l'ordre. Le donjon mémorise la salle où il se trouve et propose les méthodes ``salle_actuelle(self) -> Salle``, ``avancer(self) -> None`` et ``est_termine(self) -> bool``.
+
+.. step::
+    **Le jeu (``main.py``)** :
+
+        - Demandez le nom du héros et sa classe (guerrier, mage ou archer), puis créez le donjon ci-dessous.
+        - Dans chaque salle, affichez la description. S'il y a un monstre, lancez un combat ; une fois le monstre vaincu, le héros ramasse l'objet de la salle s'il y en a un.
+        - Un combat se joue au tour par tour : le joueur choisit d'attaquer ou d'utiliser un objet de son inventaire, puis le monstre riposte s'il est encore vivant. Une action qui n'a pas eu lieu (objet refusé, choix invalide) ne coûte pas de tour.
+        - La partie s'arrête quand le héros meurt, ou quand il sort du donjon après avoir vaincu le dragon.
+
+    .. code-block:: python
+        donjon = Donjon([
+            Salle("L'entrée", "Une lourde porte se referme derrière vous.", objet=Potion()),
+            Salle("Le couloir", "Des traces de griffes couvrent le sol.", monstre=Gobelin(), objet=Potion()),
+            Salle("L'armurerie", "Des râteliers poussiéreux longent les murs.", objet=Arme("Épée", 4)),
+            Salle("La crypte", "Des ossements craquent sous vos pas.",
+                  monstre=Squelette(), objet=Armure("Cotte de mailles", 3)),
+            Salle("Le repaire du dragon", "Une chaleur étouffante vous saisit.", monstre=Dragon()),
+        ])
+
+.. step::
+    **Bonus** :
+
+        - Ajoutez un nouveau héros (par exemple un ``Voleur`` qui esquive une attaque sur deux) et un nouveau monstre, sans modifier le code du combat.
+        - Décrivez le donjon dans un fichier texte, une salle par ligne, et créez-le en lisant ce fichier.
+        - Permettez de sauvegarder la partie dans un fichier pour la reprendre plus tard.
+
+**Exemple de résultat attendu** (une partie complète avec un mage) :
+.. spoiler::
+    .. code-block:: text
+        >> === Le Donjon ===
+        >> Nom de votre héros : Merlin
+        >> 1. Guerrier  2. Mage  3. Archer
+        >> Classe : 2
+        >>
+        >> == L'entrée ==
+        >> Une lourde porte se referme derrière vous.
+        >> Merlin ramasse : Potion (rend 30 PV).
+        >>
+        >> == Le couloir ==
+        >> Des traces de griffes couvrent le sol.
+        >> Gobelin surgit ! Gobelin (20/20 PV)
+        >> Merlin (50/50 PV) contre Gobelin (20/20 PV)
+        >> 1. Attaquer  2. Utiliser un objet : 1
+        >> Merlin lance une boule de feu sur Gobelin !
+        >> Gobelin perd 18 PV, il lui en reste 2.
+        >> Gobelin attaque Merlin.
+        >> Merlin perd 5 PV, il lui en reste 45.
+        >> Merlin (45/50 PV) contre Gobelin (2/20 PV)
+        >> 1. Attaquer  2. Utiliser un objet : 1
+        >> Merlin lance une boule de feu sur Gobelin !
+        >> Gobelin perd 18 PV, il lui en reste 0.
+        >> Gobelin est vaincu !
+        >> Merlin ramasse : Potion (rend 30 PV).
+        >>
+        >> == L'armurerie ==
+        >> Des râteliers poussiéreux longent les murs.
+        >> Merlin ramasse : Épée (+4 de force).
+        >>
+        >> == La crypte ==
+        >> Des ossements craquent sous vos pas.
+        >> Squelette surgit ! Squelette (20/20 PV)
+        >> Merlin (45/50 PV) contre Squelette (20/20 PV)
+        >> 1. Attaquer  2. Utiliser un objet : 2
+        >> 1. Potion (rend 30 PV)
+        >> 2. Potion (rend 30 PV)
+        >> 3. Épée (+4 de force)
+        >> Numéro de l'objet : 3
+        >> Merlin s'équipe : Épée. Sa force passe à 10.
+        >> Squelette attaque Merlin.
+        >> Merlin perd 7 PV, il lui en reste 38.
+        >> Merlin (38/50 PV) contre Squelette (20/20 PV)
+        >> 1. Attaquer  2. Utiliser un objet : 1
+        >> Merlin lance une boule de feu sur Squelette !
+        >> Squelette perd 30 PV, il lui en reste 0.
+        >> Les os du Squelette se rassemblent : il se relève avec 10 PV !
+        >> Squelette attaque Merlin.
+        >> Merlin perd 7 PV, il lui en reste 31.
+        >> Merlin (31/50 PV) contre Squelette (10/20 PV)
+        >> 1. Attaquer  2. Utiliser un objet : 1
+        >> Merlin attaque Squelette.
+        >> Squelette perd 10 PV, il lui en reste 0.
+        >> Squelette est vaincu !
+        >> Merlin ramasse : Cotte de mailles (+3 d'armure, guerrier seulement).
+        >>
+        >> == Le repaire du dragon ==
+        >> Une chaleur étouffante vous saisit.
+        >> Dragon surgit ! Dragon (50/50 PV)
+        >> Merlin (31/50 PV) contre Dragon (50/50 PV)
+        >> 1. Attaquer  2. Utiliser un objet : 2
+        >> 1. Potion (rend 30 PV)
+        >> 2. Potion (rend 30 PV)
+        >> 3. Cotte de mailles (+3 d'armure, guerrier seulement)
+        >> Numéro de l'objet : 3
+        >> Cotte de mailles est trop lourde : seul un guerrier peut la porter.
+        >> Merlin (31/50 PV) contre Dragon (50/50 PV)
+        >> 1. Attaquer  2. Utiliser un objet : 1
+        >> Merlin attaque Dragon.
+        >> Dragon perd 10 PV, il lui en reste 40.
+        >> Dragon attaque Merlin.
+        >> Merlin perd 10 PV, il lui en reste 21.
+        >> Merlin (21/50 PV) contre Dragon (40/50 PV)
+        >> 1. Attaquer  2. Utiliser un objet : 1
+        >> Merlin attaque Dragon.
+        >> Dragon perd 10 PV, il lui en reste 30.
+        >> Dragon attaque Merlin.
+        >> Merlin perd 10 PV, il lui en reste 11.
+        >> Merlin (11/50 PV) contre Dragon (30/50 PV)
+        >> 1. Attaquer  2. Utiliser un objet : 2
+        >> 1. Potion (rend 30 PV)
+        >> 2. Potion (rend 30 PV)
+        >> 3. Cotte de mailles (+3 d'armure, guerrier seulement)
+        >> Numéro de l'objet : 1
+        >> Merlin boit la potion et récupère 30 PV.
+        >> Le Dragon crache du feu sur Merlin !
+        >> Merlin perd 20 PV, il lui en reste 21.
+        >> Merlin (21/50 PV) contre Dragon (30/50 PV)
+        >> 1. Attaquer  2. Utiliser un objet : 1
+        >> Merlin attaque Dragon.
+        >> Dragon perd 10 PV, il lui en reste 20.
+        >> Dragon attaque Merlin.
+        >> Merlin perd 10 PV, il lui en reste 11.
+        >> Merlin (11/50 PV) contre Dragon (20/50 PV)
+        >> 1. Attaquer  2. Utiliser un objet : 2
+        >> 1. Potion (rend 30 PV)
+        >> 2. Cotte de mailles (+3 d'armure, guerrier seulement)
+        >> Numéro de l'objet : 1
+        >> Merlin boit la potion et récupère 30 PV.
+        >> Dragon attaque Merlin.
+        >> Merlin perd 10 PV, il lui en reste 31.
+        >> Merlin (31/50 PV) contre Dragon (20/50 PV)
+        >> 1. Attaquer  2. Utiliser un objet : 1
+        >> Merlin attaque Dragon.
+        >> Dragon perd 10 PV, il lui en reste 10.
+        >> Le Dragon crache du feu sur Merlin !
+        >> Merlin perd 20 PV, il lui en reste 11.
+        >> Merlin (11/50 PV) contre Dragon (10/50 PV)
+        >> 1. Attaquer  2. Utiliser un objet : 1
+        >> Merlin attaque Dragon.
+        >> Dragon perd 10 PV, il lui en reste 0.
+        >> Dragon est vaincu !
+        >>
+        >> Victoire ! Merlin a vaincu le dragon et sort du donjon avec 11 PV.
+.. FIN GROUPE
 
 .. slide::
 🏋️ Exercices supplémentaires
