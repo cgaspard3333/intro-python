@@ -313,7 +313,7 @@ La méthode spéciale ``__str__`` permet de définir ce qui sera affiché lorsqu
 6.2 Méthodes de classe
 ~~~~~~~~~~~~~~~~~~~~~~~
 .. note::
-    Une **méthode de classe** agit sur la classe elle-même, pas sur une instance particulière. Pour définir une méthode de classe, on utilise le décorateur ``@classmethod`` et un paramètre ``cls`` (référence à la classe).
+    Une **méthode de classe** agit sur la classe elle-même, pas sur une instance particulière. Pour définir une méthode de classe, on utilise le décorateur ``@classmethod`` et un paramètre ``cls`` (référence à la classe). Un **décorateur** est une ligne qui commence par ``@``, placée juste au-dessus d'un ``def`` : elle modifie le comportement de la fonction qui suit. Ici, ``@classmethod`` fait recevoir à la méthode la classe (``cls``) au lieu d'un objet (``self``).
 
 .. warning::
     Exemple :
