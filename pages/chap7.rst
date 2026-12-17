@@ -15,6 +15,7 @@ Chapitre 7 - Introduction à la Programmation Orientée Objet (POO)
     - Découvrir la programmation orientée objet (POO) de manière progressive et intuitive.
     - Comprendre les concepts fondamentaux comme les classes, les objets, les attributs et les méthodes.
     - Apprendre à créer et manipuler des objets en Python.
+    - Découvrir l'héritage : construire une classe à partir d'une autre.
 
 
 .. slide::
@@ -189,12 +190,12 @@ Les **méthodes** sont des fonctions définies dans une classe qui décrivent le
         >> Mimi est en train de manger.
 
 .. slide::
-📖 4. Les propriétés d'instance et l’attribut ``self``
+📖 4. Les attributs d'instance et le paramètre ``self``
 -------------------------------------------------
 
 4.1 Qu’est-ce que ``self`` ?
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Dans une méthode d’une classe, le mot-clé ``self`` est une référence à l'objet actuel. Il permet d'accéder aux attributs et méthodes de l'objet à l'intérieur de la classe. 
+Dans une méthode d’une classe, ``self`` est une référence à l'objet sur lequel la méthode est appelée. Ce n'est pas un mot-clé de Python mais un simple nom de paramètre, que l'usage a fixé une fois pour toutes. Il permet d'accéder aux attributs et méthodes de l'objet à l'intérieur de la classe. 
 
 .. note::
     - ``self`` doit être le **premier paramètre** de toutes les méthodes d'instance.  
@@ -219,11 +220,11 @@ Dans une méthode d’une classe, le mot-clé ``self`` est une référence à l'
         # Ici, "chat" est passé automatiquement à la méthode comme self.
 
 .. slide::
-4.2 Différence entre attributs d'instance et attributs locaux
+4.2 Différence entre attributs d'instance et variables locales
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Un **attribut d’instance** est lié à l’objet (avec ``self.nom``). Il est accessible dans toutes les méthodes de l'objet.
 
-Un **attribut local** est une variable définie à l’intérieur d’une méthode, et elle n’est pas accessible en dehors.
+Une **variable locale** est définie à l’intérieur d’une méthode : elle disparaît dès que la méthode se termine et n’est accessible nulle part ailleurs. Ce n’est pas un attribut : elle n’appartient pas à l’objet.
 
 .. warning::
     Exemple :
@@ -234,15 +235,15 @@ Un **attribut local** est une variable définie à l’intérieur d’une métho
                 self.nom = nom  # Attribut d'instance
 
             def description(self) -> None:
-                attribut_local = "temporaire"  # Attribut local
-                print(f"{self.nom} a un attribut local : {attribut_local}")
+                variable_locale = "temporaire"  # Variable locale
+                print(f"{self.nom} a une variable locale : {variable_locale}")
 
         chien = Animal("Rex")
         chien.description()
-        >> Sortie : Rex a un attribut local : temporaire
+        >> Rex a une variable locale : temporaire
 
-        print(attribut_local)  
-        # Erreur : attribut_local n'existe pas en dehors de la méthode.
+        print(variable_locale)
+        # Erreur : variable_locale n'existe pas en dehors de la méthode.
 
 .. slide::
 📖 5. Méthodes spéciales : ``__str__`` pour personnaliser l'affichage
@@ -267,8 +268,12 @@ La méthode spéciale ``__str__`` permet de définir ce qui sera affiché lorsqu
         # Créer un objet
         chien = Animal("Rex", "chien")
         print(chien)
-        >> Sortie : Rex est un chien.
+        >> Rex est un chien.
 
+.. note::
+    ``__str__`` **renvoie** le texte, elle ne l'affiche pas : c'est ``return``, pas ``print``. Avec un ``print`` à la place, Python s'arrête sur ``TypeError: __str__ returned non-string``.
+
+.. slide::
 5.2 Avantages de ``__str__``
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 - Rendre les objets plus lisibles et compréhensibles.
@@ -300,12 +305,12 @@ La méthode spéciale ``__str__`` permet de définir ce qui sera affiché lorsqu
         animal2 = Animal("Mimi")
 
         print(f"Population totale : {Animal.population}")
-        # Sortie : Population totale : 2
 
         # La variable de classe est partagée par toutes les instances
         print(animal1.population)
         print(animal2.population)
 
+        >> Population totale : 2
         >> 2
         >> 2
 
@@ -515,7 +520,7 @@ L'héritage exprime une relation « est un » (un chien **est un** animal) ; la 
 .. step::
     Créez deux objets ``Personne`` et appelez leur méthode ``se_presenter``.
 .. step::
-    Ajoutez une méthode ``est_majeur`` qui retourne ``True`` si l’âge est supérieur ou égal à 18, sinon ``False``.
+    Ajoutez une méthode ``est_majeur`` qui renvoie ``True`` si l’âge est supérieur ou égal à 18, sinon ``False``.
 .. step::
     Créez un objet et affichez un message indiquant si la personne est majeure.
 
@@ -611,6 +616,9 @@ L'héritage exprime une relation « est un » (un chien **est un** animal) ; la 
         - Une méthode ``description()`` qui affiche : ``"Ceci est un jouet nommé [nom]"``.
 .. step:: 
     Créez deux classes enfants ``Peluche`` et ``Voiture`` qui héritent de ``Jouet`` :
+
+    .. note::
+        Vous avez déjà écrit une classe ``Voiture`` à l'exercice précédent. Dans un même fichier, cette nouvelle définition remplacerait l'ancienne sans prévenir : travaillez dans un fichier séparé.
 
         - **Classe ``Peluche``** :
             - Ajoutez un attribut ``matiere`` (par exemple : ``"coton"``).
@@ -1015,13 +1023,17 @@ Pour terminer ce chapitre, vous allez écrire un petit jeu de rôle : votre hér
 
         .. code-block:: python
 
-            animaux = [Chien("Rex"),
-                       Chat("Mimi")]
-            for a in animaux:
+            class Chat(Animal):
+                def parler(self):
+                    print("Miaou !")
+
+            zoo = [Chien(), Chat()]
+
+            for a in zoo:
                 a.parler()
 
-            >> Rex aboie.
-            >> Mimi miaule.
+            >> Ouaf !
+            >> Miaou !
 
         Le même appel exécute la version de chaque classe. Le code qui appelle n'a pas besoin de savoir à quelle classe l'objet appartient.
 
@@ -1029,7 +1041,7 @@ Pour terminer ce chapitre, vous allez écrire un petit jeu de rôle : votre hér
 
         .. code-block:: python
 
-            rex = Chien("Rex")
+            rex = Chien()
 
             isinstance(rex, Chien)
             isinstance(rex, Animal)
