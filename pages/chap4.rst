@@ -898,14 +898,12 @@ Vous êtes chargé de développer un programme de facturation pour une entrepris
 
             # Installer
             pip install numpy
-            # Mettre à jour
-            pip install --upgrade numpy
             # Désinstaller
             pip uninstall numpy
             # Lister les modules
             pip list
 
-        Dans le terminal, jamais dans le programme.
+        Pour mettre à jour un module déjà installé : ``pip install --upgrade numpy``. Tout cela se tape dans le terminal, jamais dans le programme.
 
     .. carte:: Formater une chaîne
 
@@ -928,13 +926,13 @@ Vous êtes chargé de développer un programme de facturation pour une entrepris
         .. code-block:: python
 
             f"{'Nom':<8}{'Prix':>6}"
-            f"{'Pommes':<8}{1.5:>6.2f}"
+            f"{'Pomme':<8}{1.5:>6.2f}"
             f"{'Café':<8}{12.9:>6.2f}"
 
         .. code-block:: text
 
             Nom       Prix
-            Pommes    1.50
+            Pomme     1.50
             Café     12.90
 
         * ``<`` Aligné à gauche
