@@ -915,6 +915,7 @@ Pour terminer ce chapitre, vous allez écrire un petit jeu de rôle : votre hér
         >> Victoire ! Merlin a vaincu le dragon et sort du donjon avec 11 PV.
 .. FIN GROUPE
 
+.. MASQUER
 .. slide::
 ✅ Récapitulatif de Chapitre
 ----------------------------
@@ -1106,6 +1107,7 @@ Pour terminer ce chapitre, vous allez écrire un petit jeu de rôle : votre hér
         +-----------------------+----------------------------------------------------------------------------------------------+
         | ``Chien("Rex")``      | Crée l'objet, ce qui appelle ``__init__``                                                    |
         +-----------------------+----------------------------------------------------------------------------------------------+
+.. FIN MASQUER
 
 .. slide::
 🏋️ Exercices supplémentaires

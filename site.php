@@ -34,6 +34,7 @@ return array(
             'exos_sup_chap5',
             'chap6',
             'exos_sup_chap6',
+            'chap7',
             'deboguage',
         )),
         array('id' => 'B', 'slug' => 'groupe-b', 'label' => 'Groupe B', 'pages' => array(
