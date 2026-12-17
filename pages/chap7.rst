@@ -540,9 +540,9 @@ L'héritage exprime une relation « est un » (un chien **est un** animal) ; la 
 .. step::
     Créez un objet ``Voiture`` et utilisez la méthode ``decrire``.
 .. step::
-    Ajoutez un attribut ``distance`` à la classe ``Voiture`` pour stocker la distance parcourue.
+    Ajoutez à chaque voiture un attribut ``distance``, initialisé à 0 dans le constructeur, pour stocker la distance qu'elle a parcourue.
 .. step::
-    Ajoutez une méthode ``avancer`` qui augmente la distance.
+    Ajoutez une méthode ``avancer`` qui augmente cette distance d'un nombre de kilomètres donné.
 .. step::
     Affichez la distance totale parcourue après plusieurs appels à ``avancer``.
 
