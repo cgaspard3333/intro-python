@@ -341,7 +341,7 @@ Dans cet exercice, vous allez créer un simulateur de statistiques sportives pou
 
         - ``simuler_match() -> dict[str, int]`` : simule un match pour une équipe.
             * Génère un nombre aléatoire de buts entre 0 et 5 pour l’équipe.
-            * Génére des statistiques aléatoires de possession (entre 40% et 60%), de tirs (entre 5 et 20), et de passes réussies (entre 70% et 90%).
+            * Génère des statistiques aléatoires de possession (entre 40% et 60%), de tirs (entre 5 et 20), et de passes réussies (entre 70% et 90%).
         La fonction retourne un dictionnaire de statistiques (buts, possession, tirs, passes réussies).
 
         - ``afficher_statistiques_match(stats: dict[str, int]) -> None`` : prend en entrée un dictionnaire ``stats`` (contenant les statistiques générées par ``simuler_match``) et les affiche sous un format lisible.

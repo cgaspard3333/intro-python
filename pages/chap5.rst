@@ -23,7 +23,7 @@ Chapitre 5 - Introduction à ``numpy``
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. note::
-    ``numpy``(Numerical Python) est une **bibliothèque de calcul numérique** en Python, essentielle pour les projets de data science, de calcul scientifique et d'apprentissage automatique. Elle est optimisée pour le **traitement de grandes quantités de données**, offrant des fonctionnalités pour **créer et manipuler des tableaux multidimensionnels** (appelés arrays) et effectuer des **opérations mathématiques complexes de manière rapide et efficace**. Ils sont doncs largement dans les domaines ou la performance est un enjeu, comme le Machine Learning, le traitement d'images, etc.
+    ``numpy`` (Numerical Python) est une **bibliothèque de calcul numérique** en Python, essentielle pour les projets de data science, de calcul scientifique et d'apprentissage automatique. Elle est optimisée pour le **traitement de grandes quantités de données**, offrant des fonctionnalités pour **créer et manipuler des tableaux multidimensionnels** (appelés arrays) et effectuer des **opérations mathématiques complexes de manière rapide et efficace**. Ils sont donc largement utilisés dans les domaines où la performance est un enjeu, comme le Machine Learning, le traitement d'images, etc.
 
 Les avantages de numpy incluent :
 
@@ -115,9 +115,9 @@ L’accès aux éléments dans un array numpy est similaire aux listes Python, m
         print(array[0, 1])    # Accède à l'élément de la 1ère ligne, 2ème colonne
         >> 2
         print(array[1, :])    # Accède à toute la 2ème ligne
-        >> [4, 5, 6]
+        >> [4 5 6]
         print(array[:, 2])    # Accède à toute la 3ème colonne
-        >> [3, 6, 9]
+        >> [3 6 9]
 
 .. slide::
 1.4 Opérations mathématiques avec ``numpy``
