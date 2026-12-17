@@ -46,7 +46,7 @@ Sur cette page se trouvent des exercices supplémentaires pour vous entraîner. 
 
 **Résultat attendu** :
 
-.. code-block:: python
+.. code-block:: text
     >> Entrer deux nombres réels : 2.2
     >> 3.5
     >> le premier nombre réel = 2.2 et le second = 3.5
@@ -78,7 +78,7 @@ Sur cette page se trouvent des exercices supplémentaires pour vous entraîner. 
     C'est à dire : $$2X^4 + 3X^3 + 2X^2 + X + 1 = (((2X + 3)X + 2)X + 1)X + 1$$.
 
 **Résultat attendu** :
-.. code-block:: python
+.. code-block:: text
     >> Entrer la valeur de X : 2
     >> Entrer le degré du polynôme : 4
     >> Entrer la valeur de coefficient : 2
@@ -139,7 +139,7 @@ Dans un tarif d’abonnement de portable, les communications sont facturées 0.1
 
 **Résultat attendu** :
 
-.. code-block:: python
+.. code-block:: text
     >> Saisir heure de début : 23
     >> Saisir minute de début : 30
     >> Saisir heure de fin : 1
@@ -175,7 +175,7 @@ Dans un tarif d’abonnement de portable, les communications sont facturées 0.1
 
 **Résultat attendu** : 
 
-.. code-block:: python
+.. code-block:: text
     Entrez le degré du triangle de Pascal (maximum 13): 6
     1  
     1  1  

@@ -115,7 +115,7 @@ Pour lister les fichiers et dossiers dans un répertoire, on peut utiliser la fo
 .. slide::
 **1.3.2 Changer de répertoire et vérifier le répertoire courant**
 
-Pour changer de répertoire, on peut utiliser la fonction ``os.chdir()`` ou la méthode ``chdir()`` de l’objet ``Path``.
+Pour changer de répertoire, on utilise la fonction ``os.chdir()``. Contrairement aux autres opérations de cette partie, ``pathlib`` n’a pas d’équivalent : un ``Path`` décrit un chemin, il ne déplace pas le dossier courant. ``Path.cwd()`` donne en revanche le dossier courant, comme ``os.getcwd()``.
 
 .. warning::
     Exemple :
@@ -135,18 +135,19 @@ Pour changer de répertoire, on peut utiliser la fonction ``os.chdir()`` ou la m
         >> Répertoire courant : /home/user/mon_projet/data/logs
         # Chemin absolu du répertoire courant
 
-    - Avec ``Path.chdir()`` :
+    - Avec ``pathlib`` :
 
     .. code-block:: python
 
+        import os
         from pathlib import Path
 
-        # Changer de répertoire
+        # Changer de répertoire : toujours os.chdir, qui accepte un Path
         dossier = Path("data/logs") # ou Path("./data/logs/")
-        dossier.chdir()
+        os.chdir(dossier)
 
         # Vérifier le répertoire courant
-        print("Répertoire courant :", dossier.cwd())
+        print("Répertoire courant :", Path.cwd())
 
         >> Répertoire courant : /home/user/mon_projet/data/logs
             # Chemin absolu du répertoire courant
@@ -384,6 +385,7 @@ La méthode ``read()`` permet de lire tout le contenu d’un fichier en une seul
         >> Mécanique danse dans un souffle d'ombre,
         >> L'esprit sans chair murmure aux étoiles,
         >> Un écho binaire tisse l'infini.
+        >>
 
 .. slide::
 **2.3.2 Lecture ligne par ligne**
@@ -402,7 +404,11 @@ Pour lire un fichier ligne par ligne, utilisez la méthode ``readline()`` ou it�
             print(fichier.readline())  # Lire la deuxième ligne
         
         >> Les circuits rêvent de lumière douce,
+        >>
         >> Mécanique danse dans un souffle d'ombre,
+        >>
+
+    Les lignes vides ne sont pas une erreur : ``readline()`` rend la ligne **avec** son ``\n`` de fin, et ``print`` en ajoute un second. ``print(fichier.readline(), end="")`` les évite, tout comme ``strip()`` vu juste après.
 
     - Avec une boucle ``for`` :
 
@@ -430,7 +436,7 @@ La méthode ``readlines()`` lit tout le contenu et retourne une liste où chaque
                 lignes = fichier.readlines()
                 print(lignes)
             
-            >> ['Les circuits rêvent de lumière douce,\n', "Mécanique danse dans un souffle d'ombre,\n", "L'esprit sans chair murmure aux étoiles,\n", "Un écho binaire tisse l'infini."]
+            >> ['Les circuits rêvent de lumière douce,\n', "Mécanique danse dans un souffle d'ombre,\n", "L'esprit sans chair murmure aux étoiles,\n", "Un écho binaire tisse l'infini.\n"]
 
 .. note::
     Chaque élément de la liste contient le caractère de fin de ligne ``\n``. Vous pouvez **utiliser la méthode ``strip()`` pour le retirer**.

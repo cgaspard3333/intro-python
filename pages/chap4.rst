@@ -202,7 +202,7 @@ En Python, un package est simplement un dossier contenant des modules (fichiers 
 
 Voici un exemple de structure de package avec un dossier ``mon_projet`` qui contient un package ``calculs``, avec deux modules ``operations.py`` et ``statistiques.py`` :
 
-.. code-block::
+.. code-block:: text
     mon_projet/
     │
     ├── main.py                  # Fichier principal du projet
@@ -689,7 +689,7 @@ Vous êtes chargé de développer un programme de facturation pour une entrepris
 
 .. slide::
 **Résultat attendu :**
-.. code-block:: python
+.. code-block:: text
     >> Nom du produit 1 : Chaise
     >> Prix unitaire de Chaise (€) : 29.95
     >> Quantité de Chaise : 3
@@ -734,7 +734,7 @@ Vous êtes chargé de développer un programme de facturation pour une entrepris
 
 .. slide::
 **Résultat attendu :**
-.. code-block:: python
+.. code-block:: text
     >> Nom du produit 1 : Chaise
     >> Prix unitaire de Chaise (€) : 29.95
     >> Quantité de Chaise : 3
@@ -808,7 +808,7 @@ Vous êtes chargé de développer un programme de facturation pour une entrepris
 
 .. slide::
 **Résultat attendu** :
-.. code-block::
+.. code-block:: text
     >> Prévisions météo pour le 14/11/2024
     >> -----------------------------------
     >> Prévisions météorologiques du jour :

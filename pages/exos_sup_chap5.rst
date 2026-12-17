@@ -42,7 +42,7 @@ Vous devez écrire un programme en Python qui permet de résoudre ce système d�
         \end{cases}
 
     Le programme devra afficher :
-    .. code-block:: python
+    .. code-block:: text
         >> Entrez la valeur de n (nombre d équations et d inconnues) : 3
         >> Entrez les coefficients pour chaque équation :
         >> Coefficient de la variable 1 pour l équation 1 : 2

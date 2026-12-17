@@ -74,9 +74,9 @@ Un array numpy peut être un tableau 1D (vecteur/liste), un tableau 2D (matrice)
         print("Tableau 2D :\n", tableau_2d)
 
         >> Tableau 1D : [1 2 3 4 5]
-        >> Tableau 2D : 
-        >> [[1 2 3]
-        >> [4 5 6]]
+        >> Tableau 2D :
+        >>  [[1 2 3]
+        >>  [4 5 6]]
 
 .. slide::
 *1.3.1.2 Avec des fonctions prédéfinies*  
@@ -141,7 +141,7 @@ Les opérations comme l’addition, la soustraction, la multiplication, la divis
         print("Soustraction :", a - b)
         >> Soustraction : [-3 -3 -3]
         print("Multiplication :", a * b)
-        >> Multiplication : [4 10 18]
+        >> Multiplication : [ 4 10 18]
         print("Division :", a / b)
         >> Division : [0.25 0.4  0.5 ]
 
@@ -164,9 +164,9 @@ numpy propose une large gamme de fonctions mathématiques pour des calculs avanc
         print("Exponentielle :", np.exp(array))
         >> Exponentielle : [ 2.71828183  7.3890561  20.08553692]
         print("Logarithme :", np.log(array))
-        >> Logarithme : [0. 0.69314718 1.09861229]
+        >> Logarithme : [0.         0.69314718 1.09861229]
         print("Racine carrée :", np.sqrt(array))
-        >> Racine carrée : [1. 1.41421356 1.73205081]
+        >> Racine carrée : [1.         1.41421356 1.73205081]
         print("Puissance :", np.power(array, 2))
         >> Puissance : [1 4 9]
 
@@ -216,7 +216,7 @@ La fonction ``reshape`` permet de redimensionner un array tout en conservant les
 
         print(array_reshaped)
         >> [[1 2 3]
-        >> [4 5 6]]
+        >>  [4 5 6]]
 
 .. slide::
 **1.6.2 Aplatir un array multidimensionnel avec ``flatten``**
@@ -248,8 +248,8 @@ La fonction ``concatenate`` permet de concaténer des arrays le long d'un axe do
 
         print(c)
         >> [[1 2]
-        >> [3 4]
-        >> [5 6]]
+        >>  [3 4]
+        >>  [5 6]]
 
         d = np.concatenate((a, b), axis=1)
 
@@ -338,6 +338,9 @@ On peut également modifier les valeurs d'un array en utilisant un masque boolé
 
 ``np.random.rand()`` génère des nombres aléatoires à virgule flottante entre 0 et 1.
 
+.. note::
+    Aucun des tirages de cette partie n'est reproductible : les valeurs affichées ici ne sont qu'un exemple, les vôtres seront différentes. La section 1.8.4 montre comment les fixer.
+
 .. warning::
     Exemple :
     .. code-block:: python
@@ -346,7 +349,7 @@ On peut également modifier les valeurs d'un array en utilisant un masque boolé
         random_values = np.random.rand(5)
         print(random_values)  
         
-        >> [0.572 0.832 0.453 0.271 0.928]
+        >> [0.5488135  0.71518937 0.60276338 0.54488318 0.4236548 ]
 
 .. slide::
 **1.8.2 Nombres aléatoires entiers**
@@ -362,7 +365,7 @@ On peut également modifier les valeurs d'un array en utilisant un masque boolé
         print(random_integers)  
         
         >> [[3 5 8]
-        >> [2 6 9]]
+        >>  [2 6 9]]
 
 .. slide::
 **1.8.3 Echantillonage aléatoire**

@@ -31,7 +31,7 @@ Ce jeu est **l'inverse du juste prix** (Exercice 6) : cette fois, c'est l'utilis
     Utilisez une méthode de recherche dichotomique pour réduire le nombre de tentatives.
 
 **Résultat attendu** :
-.. code-block:: python
+.. code-block:: text
         >> Bienvenue au jeu du devin !
         >> Veuillez choisir un nombre entre 1 et 100.
         >> Entrez un nombre entre 1 et 100 : 33
@@ -163,7 +163,7 @@ Ce jeu est **l'inverse du juste prix** (Exercice 6) : cette fois, c'est l'utilis
     Utilisez le procédé de La Loubère pour générer un carré magique d'ordre impair.
 
 **Résultat attendu** :
-.. code-block:: python
+.. code-block:: text
     >> Saisir l'ordre du carré magique : 5
     >> Carré magique d'ordre 5 :
     >> +----+----+----+----+----+
@@ -210,7 +210,7 @@ Le programme ne prend pas en compte toutes les règles du jeu d'échecs. Par exe
         * Si un joueur tente de déplacer une pièce qui n'est pas la sienne ou d'effectuer un coup illégal, le programme doit afficher un message d'erreur et redemander la saisie.
 
 **Résultat attendu** :
-.. code-block::
+.. code-block:: text
     >> Plateau d échecs:
     >> T C F D R F C T
     >> P P P P P P P P

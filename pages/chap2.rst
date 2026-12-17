@@ -210,7 +210,7 @@ Ce tableau s'appelle une table de vérité. Elle permet de déterminer le résul
 
     .. warning::
         Exemple : 
-        .. code-block:: python
+        .. code-block:: text
             
                 >> Quelle est la température extérieure (en °C) ? 
                 25

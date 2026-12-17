@@ -593,7 +593,7 @@ Accéder à une clé absente arrête le programme sur une ``KeyError``. L'opéra
     **Choix des ingrédients**  
     Utilisez une boucle pour afficher chaque ingrédient de ``ingredients_disponibles`` avec une option de choix, par exemple :
 
-      .. code-block:: python
+      .. code-block:: text
           Voulez-vous ajouter pain à votre sandwich ? (oui/non)
 
     Si la réponse est ``"oui"``, ajoutez cet ingrédient à ``mon_sandwich``.
@@ -602,7 +602,7 @@ Accéder à une clé absente arrête le programme sur une ``KeyError``. L'opéra
     **Affichage du sandwich final**  
     Affichez un message avec la liste des ingrédients choisis dans ``mon_sandwich``, par exemple :
 
-      .. code-block:: python
+      .. code-block:: text
           Votre sandwich contient : [pain, jambon, tomate].
 
 .. step::
@@ -708,7 +708,7 @@ Accéder à une clé absente arrête le programme sur une ``KeyError``. L'opéra
 
 .. slide::
 **Résultat attendu** :
-.. code-block::
+.. code-block:: text
     >> Bienvenue dans le laboratoire de potions magiques !
     >> Vous allez pouvoir créer une potion en combinant différents ingrédients.
     >> 
