@@ -1030,15 +1030,12 @@ Pour terminer ce chapitre, vous allez écrire un petit jeu de rôle : votre hér
         .. code-block:: python
 
             rex = Chien("Rex")
+
             isinstance(rex, Chien)
             isinstance(rex, Animal)
             isinstance(rex, Chat)
 
-            >> True
-            >> True
-            >> False
-
-        Vrai aussi pour les classes parentes : un chien est aussi un animal. À garder pour les cas où une action n'a de sens que pour certaines classes ; ailleurs, le polymorphisme fait mieux.
+        Les deux premiers appels rendent ``True``, le troisième ``False`` : c'est vrai aussi pour les classes parentes, un chien est aussi un animal. À garder pour les cas où une action n'a de sens que pour certaines classes ; ailleurs, le polymorphisme fait mieux.
 
     .. carte:: Hériter ou contenir
 
