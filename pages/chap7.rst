@@ -313,7 +313,7 @@ La méthode spéciale ``__str__`` permet de définir ce qui sera affiché lorsqu
 6.2 Méthodes de classe
 ~~~~~~~~~~~~~~~~~~~~~~~
 .. note::
-    Une **méthode de classe** agit sur la classe elle-même, pas sur une instance particulière. Pour définir une méthode de classe, on utilise le décorateur ``@classmethod`` et un paramètre ``cls`` (référence à la classe). Un **décorateur** est une ligne qui commence par ``@``, placée juste au-dessus d'un ``def`` : elle modifie le comportement de la fonction qui suit. Ici, ``@classmethod`` fait recevoir à la méthode la classe (``cls``) au lieu d'un objet (``self``).
+    Une **méthode de classe** agit sur la classe elle-même, pas sur une instance particulière. Pour définir une méthode de classe, on utilise le décorateur ``@classmethod`` et un paramètre ``cls`` (référence à la classe). Un **décorateur** s'écrit ``@nom`` sur la ligne qui précède un ``def`` : il enveloppe la fonction qui suit pour en modifier le comportement. Ici, ``@classmethod`` fait recevoir à la méthode la classe (``cls``) au lieu d'un objet (``self``).
 
 .. warning::
     Exemple :
@@ -651,7 +651,7 @@ Dans cet exercice, vous allez créer les personnages d'un petit jeu de combat. �
         - ``attaquer(self, cible: "Personnage") -> None`` : affiche ``"[nom] attaque [nom de la cible]."``, puis inflige ``force`` dégâts à la cible.
 
 .. step::
-    **Le guerrier** : la classe ``Guerrier`` hérite de ``Personnage``. Son constructeur ne prend que le nom (60 PV, force 12) et ajoute un attribut ``armure`` qui vaut 4. Redéfinissez ``recevoir_degats`` : l'armure absorbe une partie des dégâts, mais le guerrier perd toujours au moins 1 PV. Affichez ``"L'armure de [nom] absorbe [x] dégâts."``, puis appelez la méthode du parent avec ``super()``.
+    **Le guerrier** : la classe ``Guerrier`` hérite de ``Personnage``. Son constructeur ne prend que le nom (60 PV, force 12) et ajoute un attribut ``armure`` qui vaut 4. Redéfinissez ``recevoir_degats`` : l'armure retire ``armure`` aux dégâts reçus, mais le guerrier perd toujours au moins 1 PV. Affichez ``"L'armure de [nom] absorbe [x] dégâts."``, où ``[x]`` est la différence entre les dégâts reçus et ceux qui passent — elle vaut ``armure``, sauf quand le plancher d'un PV s'applique. Puis appelez la méthode du parent avec ``super()``.
 
 .. step::
     **Le mage** : la classe ``Mage`` (50 PV, force 6) a un attribut ``mana`` qui vaut 30. Redéfinissez ``attaquer`` : tant qu'il lui reste au moins 10 de mana, le mage en dépense 10 pour lancer une boule de feu qui inflige 3 fois sa force (``"[nom] lance une boule de feu sur [cible] !"``). Sinon, il fait l'attaque normale du parent.
@@ -738,7 +738,7 @@ Pour terminer ce chapitre, vous allez écrire un petit jeu de rôle : votre hér
 **Consignes** :
 
 .. step:: reset
-    **Les héros (``personnages.py``)** : reprenez le fichier ``personnages.py`` de l'exercice 24. Ajoutez une classe ``Heros`` qui hérite de ``Personnage``, et faites hériter ``Guerrier``, ``Mage`` et ``Archer`` de ``Heros`` au lieu de ``Personnage``. Un héros possède un attribut ``inventaire`` (une liste d'objets, vide au départ) et les méthodes :
+    **Les héros (``personnages.py``)** : reprenez le fichier ``personnages.py`` de l'exercice 24. Ajoutez une classe ``Heros`` qui hérite de ``Personnage``, et faites hériter ``Guerrier``, ``Mage`` et ``Archer`` de ``Heros`` au lieu de ``Personnage``. Écrivez son constructeur ``__init__(self, nom: str, pv: int, force: int)`` : il passe les trois paramètres au parent avec ``super()``, puis crée l'attribut ``inventaire``, une liste d'objets vide. C'est lui que les ``super().__init__(nom, 60, 12)`` des trois classes de héros appelleront désormais. Un héros a aussi les méthodes :
 
         - ``ramasser(self, objet: "Objet") -> None`` : ajoute l'objet à l'inventaire et affiche ``"[nom] ramasse : [objet]."``.
         - ``afficher_inventaire(self) -> None`` : affiche les objets numérotés à partir de 1, ou ``"Inventaire vide."``.
@@ -906,6 +906,197 @@ Pour terminer ce chapitre, vous allez écrire un petit jeu de rôle : votre hér
         >>
         >> Victoire ! Merlin a vaincu le dragon et sort du donjon avec 11 PV.
 .. FIN GROUPE
+
+.. slide::
+✅ Récapitulatif de Chapitre
+----------------------------
+
+.. recap::
+
+    .. carte:: ``self``, l'objet courant
+
+        .. code-block:: python
+
+            class Compteur:
+                def __init__(self):
+                    self.n = 0
+
+                def ajouter(self):
+                    self.n += 1
+
+            c = Compteur()
+            c.ajouter()
+            print(c.n)
+
+            >> 1
+
+        ``self`` désigne l'objet sur lequel la méthode est appelée. Premier paramètre de chaque méthode, il ne s'écrit jamais à l'appel.
+
+    .. carte:: Attribut ou variable locale
+
+        .. code-block:: python
+
+            class Panier:
+                def __init__(self):
+                    self.total = 0
+
+                def ajouter(self, x):
+                    self.total += x
+                    n = x * 2
+
+            panier = Panier()
+            panier.ajouter(5)
+            print(panier.total)
+
+            >> 5
+
+        ``self.total`` appartient à l'objet et se retrouve d'un appel à l'autre. ``n``, écrit sans ``self.``, disparaît dès que la méthode se termine.
+
+    .. carte:: Variable de classe
+
+        .. code-block:: python
+
+            class Chat:
+                nombre = 0
+
+                def __init__(self):
+                    Chat.nombre += 1
+
+            Chat()
+            Chat()
+            print(Chat.nombre)
+
+            >> 2
+
+        Une variable de classe est partagée par tous les objets ; un attribut d'instance n'appartient qu'à un seul.
+
+    .. carte:: Méthode de classe
+
+        .. code-block:: python
+
+            class Chat:
+                nombre = 0
+
+                @classmethod
+                def combien(cls):
+                    return cls.nombre
+
+            Chat.combien()
+
+        ``@classmethod`` est un décorateur : il fait recevoir à la méthode la classe (``cls``) au lieu d'un objet (``self``). Elle s'appelle sur la classe, sans créer d'objet.
+
+    .. carte:: L'héritage
+
+        .. code-block:: python
+
+            class Animal:
+                def parler(self):
+                    print("Un bruit.")
+
+            class Chien(Animal):
+                def parler(self):
+                    print("Ouaf !")
+
+        L'enfant reçoit tout ce que le parent sait faire. Redéfinir une méthode du même nom remplace la version du parent pour ses objets à lui.
+
+.. GROUPE A
+    .. carte:: Compléter le parent
+
+        .. code-block:: python
+
+            # dans la classe Chien
+            def decrire(self):
+                d = super().decrire()
+                return d + " (chien)"
+
+        ``super()`` donne accès au parent : on reprend ce qu'il fait, puis on ajoute. C'est déjà ce que fait ``super().__init__(nom)`` dans un constructeur.
+
+    .. carte:: Le polymorphisme
+
+        .. code-block:: python
+
+            animaux = [Chien("Rex"),
+                       Chat("Mimi")]
+            for a in animaux:
+                a.parler()
+
+            >> Rex aboie.
+            >> Mimi miaule.
+
+        Le même appel exécute la version de chaque classe. Le code qui appelle n'a pas besoin de savoir à quelle classe l'objet appartient.
+
+    .. carte:: Tester la classe d'un objet
+
+        .. code-block:: python
+
+            rex = Chien("Rex")
+            isinstance(rex, Chien)
+            isinstance(rex, Animal)
+            isinstance(rex, Chat)
+
+            >> True
+            >> True
+            >> False
+
+        Vrai aussi pour les classes parentes : un chien est aussi un animal. À garder pour les cas où une action n'a de sens que pour certaines classes ; ailleurs, le polymorphisme fait mieux.
+
+    .. carte:: Hériter ou contenir
+
+        .. code-block:: python
+
+            class Refuge:
+                def __init__(self):
+                    self.animaux = []
+
+            r = Refuge()
+            r.animaux.append(rex)
+
+        L'héritage dit « est un » : un chien **est un** animal. La composition dit « a un » : un refuge **a des** animaux, rangés dans un de ses attributs.
+.. FIN GROUPE
+
+    .. carte:: Pièges à éviter
+
+        * ``self`` oublié en premier paramètre d'une méthode : Python lève un ``TypeError`` à l'appel.
+        * Une variable écrite sans ``self.`` dans une méthode : elle est perdue dès que la méthode se termine.
+        * ``__str__`` qui affiche au lieu de renvoyer : c'est ``return``, pas ``print``.
+        * ``self.nombre += 1`` sur une variable de classe : cela crée un attribut d'instance au lieu de modifier la valeur commune. Écrire ``Chat.nombre += 1``.
+
+    .. carte:: Anatomie d'une classe
+
+        .. code-block:: python
+
+            class Chien:
+                espece = "canidé"
+
+                def __init__(self, nom: str) -> None:
+                    self.nom = nom
+
+                def aboyer(self) -> None:
+                    print(f"{self.nom} aboie.")
+
+                def __str__(self) -> str:
+                    return f"{self.nom} ({Chien.espece})"
+
+            rex = Chien("Rex")
+            rex.aboyer()
+            print(rex)
+
+            >> Rex aboie.
+            >> Rex (canidé)
+
+        +-----------------------+----------------------------------------------------------------------------------------------+
+        | ``espece = "canidé"`` | Variable de classe : une seule valeur, partagée par tous les chiens                          |
+        +-----------------------+----------------------------------------------------------------------------------------------+
+        | ``__init__``          | Le constructeur : Python l'appelle à la création et pose les attributs                       |
+        +-----------------------+----------------------------------------------------------------------------------------------+
+        | ``self.nom``          | Attribut d'instance : chaque objet a le sien                                                 |
+        +-----------------------+----------------------------------------------------------------------------------------------+
+        | ``aboyer``            | Une méthode : une action de l'objet, qui reçoit ``self`` en premier                          |
+        +-----------------------+----------------------------------------------------------------------------------------------+
+        | ``__str__``           | Ce que ``print`` affiche de l'objet : la méthode **renvoie** le texte, elle ne l'affiche pas |
+        +-----------------------+----------------------------------------------------------------------------------------------+
+        | ``Chien("Rex")``      | Crée l'objet, ce qui appelle ``__init__``                                                    |
+        +-----------------------+----------------------------------------------------------------------------------------------+
 
 .. slide::
 🏋️ Exercices supplémentaires

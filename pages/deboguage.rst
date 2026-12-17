@@ -15,21 +15,20 @@ Lorsqu’on programme, il est normal de rencontrer des erreurs (bugs). Le **déb
 
 Nous allons découvrir comment utiliser le débogueur de VS Code pour un code en Python.
 
-.. .. slide::
-.. Mise en place
-.. --------------
+.. slide::
+Avant de commencer
+------------------
 
-.. 1. Ouvrez votre projet Python dans VS Code.
-.. 2. Assurez-vous que l’extension **Python** est installée (éditeur → Extensions → chercher **Python** → installer).
-.. 3. Vérifiez que l’interpréteur Python utilisé est correct :
+Le débogueur fait partie de l’extension **Python**, déjà installée au chapitre :doc:`Configuration de l’IDE <config_ide>`. Il reste une chose à vérifier : l’interpréteur utilisé par VS Code.
 
-..    - Cliquez en bas à droite sur la version de Python,
-..    - Sélectionnez l’environnement voulu (par ex. Python 3.x).
+1. Ouvrez votre projet Python dans VS Code.
+2. Cliquez en bas à droite sur la version de Python affichée.
+3. Sélectionnez l’environnement voulu (par exemple Python 3.x).
 
-
-.. .. center::
-..     .. image:: images/vs_code_python_version.png
-..         :alt: Choix de la version de Python
+.. center::
+    .. image:: images/vs_code_python_version.png
+        :width: 100%
+        :alt: Choix de la version de Python
 
 
 .. slide::
@@ -76,11 +75,6 @@ Lorsque le programme est arrêté, vous disposez de plusieurs commandes :
 - ``F5`` → **Continue** : reprendre l’exécution jusqu’au prochain point d’arrêt.
 
 
-.. center::
-    .. image:: images/vs_code_variables.png
-        :width: 100%
-        :alt: Inspecter les variables dans VSCode
-
 .. slide::
 Inspecter les variables
 ------------------------
@@ -92,6 +86,11 @@ Dans le panneau de débogage, vous pouvez :
 - Ajouter des **expressions surveillées** (``Espion`` ou ``Watch`` en anglais) pour suivre leur évolution.
 
 Cela permet de vérifier pas à pas la valeur des variables et de détecter d’où vient l’erreur. La section ``Espion`` permet d’ajouter une variable ou une expression à suivre. Cliquez sur **+**, tapez par exemple ``i`` ou ``len(liste)``, et la valeur sera mise à jour à chaque étape du débogage.
+
+.. center::
+    .. image:: images/vs_code_variables.png
+        :width: 100%
+        :alt: Inspecter les variables dans VSCode
 
 .. slide::
 Exemple pratique
