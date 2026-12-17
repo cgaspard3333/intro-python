@@ -700,94 +700,243 @@ Dans cet exercice, vous allez utiliser **numpy** pour analyser et manipuler des 
     Vous avez construit un petit système de recommandation sans écrire une seule boucle : scores, filtrage par masque, tri, normalisation et similarité ne sont que des opérations sur des matrices. C'est ce qui permet aux systèmes d'IA de traiter des millions de données en une fraction de seconde.
 .. FIN GROUPE
 
-.. MASQUER
 .. slide::
 ✅ Récapitulatif de Chapitre
--------------------------
+----------------------------
 
-- **Qu'est-ce que ``numpy`` ?**
-    - Bibliothèque essentielle pour les projets de data science, calcul scientifique et apprentissage automatique.
-    - Optimisée pour le traitement de grandes quantités de données numériques.
-    - Offre des fonctionnalités pour créer et manipuler des arrays et effectuer des opérations mathématiques complexes rapidement.
+.. recap::
 
-- **Avantages de ``numpy`` :**
-    - **Efficacité** : Opérations sur les arrays plus rapides que sur les listes Python.
-    - **Syntaxe simplifiée** : Opérations mathématiques vectorisées réduisant le code.
-    - **Écosystème étendu** : Utilisé par d'autres bibliothèques comme ``pandas``, ``scipy``, ``scikit-learn``.
+    .. carte:: À quoi sert ``numpy``
 
-.. - Installation via ``pip`` : ``pip install numpy``
-.. - Importation standard : ``import numpy as np``
+        .. code-block:: bash
 
-1. **Création et Manipulation des Arrays**
+            pip install numpy
 
-    - **Créer un array à partir d'une liste :**
-        - Array 1D : ``np.array([1, 2, 3, 4, 5])``
-        - Array 2D (matrice) : ``np.array([[1, 2, 3], [4, 5, 6]])``
+        .. code-block:: python
 
-    - **Utiliser des fonctions prédéfinies :**
+            import numpy as np
 
-        - ``np.zeros((n, m))`` : Array de zéros de taille ``n x m``.
-        - ``np.ones((n, m))`` : Array de uns de taille ``n x m``.
-        - ``np.arange(start, stop, step)`` : Valeurs de ``start`` à ``stop`` avec un pas ``step``.
-        - ``np.linspace(start, stop, num)`` : num valeurs également espacées entre ``start`` et ``stop``.
+        * Il ajoute à Python le **tableau numpy** : des nombres, tous du même type
+        * Un calcul s'applique à toutes d'un seul coup, sans écrire de boucle
+        * À deux dimensions, il se lit comme un tableur : des lignes et des colonnes
 
-2. **Accès aux Éléments et Slicing**
+        Sur beaucoup de données, c'est bien plus rapide qu'une boucle Python : les outils de calcul scientifique et d'intelligence artificielle reposent dessus.
 
-    - **Accéder aux éléments avec des indices** :
-        - Par position : ``array[i, j]`` (ligne ``i``, colonne ``j``)
-        - Par ligne : ``array[i, :]`` (``:`` pour sélectionner toutes les colonnes)
-        - Par colonne : ``array[:, j]`` (``:`` pour sélectionner toutes les lignes)
+    .. carte:: Créer un tableau numpy
 
-3. **Opérations Mathématiques avec** ``numpy``
+        .. code-block:: python
 
-    - **Opérations élémentaires :** Addition, soustraction, multiplication, division appliquées élément par élément. (``+, -, *, /``)
+            a = np.array([1, 2, 3])
+            m = np.array([[1, 2, 3],
+                          [4, 5, 6]])
 
-    - **Fonctions mathématiques avancées :**
+            print(m)
 
-        - Exponentielle : ``np.exp(array)``
-        - Logarithme : ``np.log(array)``
-        - Racine carrée : ``np.sqrt(array)``
-        - Puissance : ``np.power(array, n)``
+            >> [[1 2 3]
+            >>  [4 5 6]]
 
-4. **Fonctions d'Agrégation**
+        * Une liste donne un **vecteur**
+        * Une liste de listes donne une **matrice** : chaque liste intérieure est une ligne
 
-    - **Calcul de statistiques sur les arrays** :
+        Pour en créer un directement : ``np.zeros``, ``np.ones``, ``np.arange``, ``np.linspace``, et pour les tableaux numpy particuliers des exercices : ``np.eye`` (identité), ``np.diag``, ``np.tile``.
 
-        - Somme : ``np.sum(array)``
-        - Moyenne : ``np.mean(array)``
-        - Écart-type : ``np.std(array)``
-        - Minimum/Maximum : ``np.min(array)``, ``np.max(array)``
-        - Indice du min/max : ``np.argmin(array)``, ``np.argmax(array)``
+    .. carte:: Accéder et découper
 
-    - Application sur des axes spécifiques avec l'argument ``axis``.
+        .. code-block:: python
 
-5. **Manipulation de la Forme des Arrays**
+            m = np.array([[1, 2, 3],
+                          [4, 5, 6]])
 
-    - Changer la forme avec ``reshape`` :  ``array.reshape((nouvelle_lignes, nouvelle_colonnes))``
+            # une case
+            print(m[0, 1])
+            # toute la 2e ligne
+            print(m[1, :])
+            # toute la 3e colonne
+            print(m[:, 2])
 
-    - Aplatir un array avec ``flatten`` : ``array_flat = array.flatten()``
+            >> 2
+            >> [4 5 6]
+            >> [3 6]
 
-    - Concaténer des arrays avec ``concatenate`` : ``np.concatenate((array1, array2), axis=0)``
+        La ligne d'abord, la colonne ensuite. Le ``:`` prend toute la dimension, et ``m[-1]`` donne la dernière ligne, comme pour une liste Python.
 
-6. **Indexation et Filtrage Avancés**
+    .. carte:: Vue ou copie
 
-    - Indexation par masque booléen : ``array[array > 3]`` (Sélectionne les éléments supérieurs à 3)
+        .. code-block:: python
 
-    - Indexation par position : ``array[[0, 2, 4]]`` (Sélectionne les éléments aux indices 0, 2 et 4)
+            a = np.array([1, 2, 3, 4])
 
-    - Modification via un masque : ``array[array > 4] = 3`` (Remplace les valeurs supérieures à 4 par 3)
+            v = a[1:3]
+            v[0] = 99
+            print(a)
 
+            >> [ 1 99  3  4]
 
-7. **Génération de Nombres Aléatoires**
+        * Un découpage ne recopie rien : ``v`` est une **vue** sur ``a``
+        * La modifier modifie ``a``, et rien ne signale l'erreur
+        * ``a[1:3].copy()`` donne un duplicata indépendant
 
-    - Nombres aléatoires entre 0 et 1 : ``np.random.rand(n)``
+        C'est l'un des pièges qui coûtent le plus cher en vrai.
 
-    - Nombres entiers aléatoires : ``np.random.randint(debut, fin, size)``
+    .. carte:: Forme et type
 
-    - Échantillonnage aléatoire : ``np.random.choice(array, size, replace)``
+        .. code-block:: python
 
-    - Fixer la seed pour reproductibilité : ``np.random.seed(fixed_seed)``
-.. FIN MASQUER
+            X = np.zeros((100, 5))
+            # -1 : calcule la taille
+            col = X.reshape(-1, 1)
+
+            # 100 exemples, 5 nombres
+            print(X.shape)
+            # le type des valeurs
+            print(X.dtype)
+            print(col.shape)
+
+            >> (100, 5)
+            >> float64
+            >> (500, 1)
+
+        La forme est la première chose à regarder quand un calcul refuse de se faire. ``flatten()`` remet tout sur une ligne, ``np.concatenate((a, b))`` colle deux tableaux numpy.
+
+    .. carte:: Calculer sans boucle
+
+        .. code-block:: python
+
+            a = np.array([1, 2, 3])
+            b = np.array([4, 5, 6])
+
+            print(a + b)
+            print(a * b)
+            print(a * 2)
+
+            >> [5 7 9]
+            >> [ 4 10 18]
+            >> [2 4 6]
+
+        * L'opération porte sur tous les éléments à la fois
+        * ``a * b`` multiplie **terme à terme**
+        * ``a * 2`` double chaque valeur, là où ``[1, 2, 3] * 2`` répéterait la liste
+        * ``np.sqrt``, ``np.power``, ``np.exp`` et ``np.log`` s'appliquent de la même façon
+
+    .. carte:: Le broadcasting
+
+        .. code-block:: python
+
+            m = np.array([[1, 2, 3],
+                          [4, 5, 6]])
+            v = np.array([10, 20, 30])
+
+            print(m + v)
+
+            >> [[11 22 33]
+            >>  [14 25 36]]
+
+        * Quand les formes ne coïncident pas, ``numpy`` étire la plus petite au lieu de refuser
+        * Ici, ``v`` est appliqué à chaque ligne de ``m``
+        * De quoi retirer la moyenne de chaque colonne, ou ajouter une même valeur à toutes les lignes, sans rien recopier
+
+    .. carte:: Produit matriciel
+
+        .. code-block:: python
+
+            A = np.ones((2, 3))
+            B = np.ones((3, 4))
+
+            print((A @ B).shape)
+            print(A.T.shape)
+
+            >> (2, 4)
+            >> (3, 2)
+
+        * ``@`` est le produit matriciel, ``*`` reste terme à terme
+        * Les dimensions qui se touchent doivent coïncider : ``(2, 3) @ (3, 4)`` donne ``(2, 4)``
+        * ``A.T`` transpose : les lignes deviennent les colonnes
+        * C'est l'opération au cœur des réseaux de neurones
+
+    .. carte:: Agréger
+
+        .. code-block:: python
+
+            m = np.array([[1, 2, 3],
+                          [4, 5, 6]])
+
+            # une valeur par colonne
+            print(m.mean(axis=0))
+            # une valeur par ligne
+            print(m.mean(axis=1))
+
+            >> [2.5 3.5 4.5]
+            >> [2. 5.]
+
+        * Sans ``axis``, le calcul porte sur tout le tableau numpy et rend un seul nombre
+        * ``sum``, ``std``, ``var``, ``min`` et ``max`` suivent la même règle
+        * ``argmax`` rend une **position**, pas une valeur
+        * ``np.sort`` trie les valeurs, ``np.argsort`` rend les positions : de quoi classer
+
+    .. carte:: Normaliser des données
+
+        .. code-block:: python
+
+            X = np.array([[1., 2.],
+                          [3., 6.]])
+
+            # moyenne par colonne
+            m = X.mean(axis=0)
+            # écart-type par colonne
+            s = X.std(axis=0)
+            Xn = (X - m) / s
+
+            print(Xn)
+
+            >> [[-1. -1.]
+            >>  [ 1.  1.]]
+
+        * Centrer, c'est retirer la moyenne ; réduire, c'est diviser par l'écart-type
+        * Sans cela, une colonne en milliers écrase une colonne en dixièmes
+        * C'est le prétraitement le plus courant avant d'entraîner un modèle
+        * ``np.linalg.norm(v)`` donne la longueur d'un vecteur, autre façon de mettre à l'échelle
+
+    .. carte:: Filtrer avec un masque
+
+        .. code-block:: python
+
+            a = np.array([1, 2, 3, 4])
+            print(a[a > 2])
+
+            p = np.array([1, 0, 1, 0])
+            y = np.array([1, 0, 0, 0])
+            print((p == y).mean())
+
+            >> [3 4]
+            >> 0.75
+
+        * ``a > 2`` donne un tableau numpy de ``True`` et de ``False`` : le **masque**
+        * Entre crochets il sélectionne, à gauche d'un ``=`` il modifie (``a[a > 2] = 0``)
+        * ``True`` valant 1, la moyenne d'un masque est une **proportion**
+        * ``(p == y).mean()`` est donc le taux de bonnes réponses d'un modèle
+
+    .. carte:: Hasard reproductible
+
+        .. code-block:: python
+
+            np.random.seed(42)
+
+            # décimaux entre 0 et 1
+            np.random.rand(3)
+            # entiers, 7 exclu
+            np.random.randint(1, 7, 3)
+            # mélange les indices
+            np.random.permutation(5)
+
+        Avec la même seed, les mêmes nombres à chaque exécution : sans cela, deux essais du même programme ne donnent pas le même résultat. ``np.random.choice`` pioche dans un tableau numpy, ``permutation`` sert à battre un jeu de données.
+
+    .. carte:: Pièges à éviter
+
+        * ``a * b`` multiplie terme à terme ; le produit matriciel s'écrit ``a @ b``
+        * Un découpage est une vue : modifier ``a[1:3]`` modifie ``a``, sans aucun avertissement
+        * ``np.arange(0, 10, 2)`` s'arrête à 8 : la borne de fin est exclue
+        * Un tableau numpy d'entiers tronque ce qu'on y range : ``a[0] = 1.9`` y écrit 1
+        * ``np.random.seed`` se fixe **une seule fois**, au début du programme
 
 
 .. slide::

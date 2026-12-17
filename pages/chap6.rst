@@ -1017,6 +1017,201 @@ Les fichiers ``partie.txt`` et ``scores.txt`` sont créés par le programme lui-
         >> 1. Alice : 11 coups
 .. FIN GROUPE
 
+.. GROUPE A
+.. slide::
+✅ Récapitulatif de Chapitre
+----------------------------
+
+.. recap::
+
+    .. carte:: Chemin absolu ou relatif
+
+        .. code-block:: python
+
+            # relatif
+            "data/in.txt"
+            # absolu
+            "/home/eleve/in.txt"
+
+        * Un chemin **relatif** part du dossier courant, celui d'où le programme est lancé
+        * Un chemin **absolu** part de la racine : il est le même quel que soit l'endroit d'où on l'appelle
+        * ``.`` désigne le dossier courant, ``..`` celui du dessus
+        * ``os.getcwd()`` dit où l'on se trouve, ``os.chdir()`` déplace le dossier courant
+
+    .. carte:: Ouvrir avec ``with``
+
+        .. code-block:: python
+
+            with open("in.txt") as f:
+                texte = f.read()
+
+            print(texte, end="")
+
+            >> chat
+            >> chien
+
+        * ``with`` ferme le fichier tout seul, même si une erreur survient entre-temps
+        * Sans lui, il faut penser à ``f.close()`` — et l'oubli ne se voit pas
+        * Hors du bloc ``with``, le fichier est fermé : on ne peut plus le lire
+
+    .. carte:: Les modes d'ouverture
+
+        .. code-block:: python
+
+            nom = "out.txt"
+
+            with open(nom, "a") as f:
+                f.write("suite\n")
+
+        * ``"r"`` Lecture, le mode par défaut
+        * ``"w"`` Écriture, écrase tout
+        * ``"a"`` Ajoute à la fin
+        * ``"x"`` Crée, erreur s'il existe
+
+    .. carte:: Lire un fichier
+
+        .. code-block:: python
+
+            with open("in.txt") as f:
+                tout = f.read()
+
+            print(repr(tout))
+
+            >> 'chat\nchien\n'
+
+        * ``read()`` rend tout le fichier dans une seule chaîne
+        * ``readline()`` n'en rend qu'une ligne à la fois
+        * Les ``\n`` sont bien dans la chaîne : ce sont les fins de ligne
+
+    .. carte:: Lire ligne par ligne
+
+        .. code-block:: python
+
+            with open("in.txt") as f:
+                lignes = f.readlines()
+
+            print(lignes)
+
+            for ligne in lignes:
+                print(ligne.strip())
+
+            >> ['chat\n', 'chien\n']
+            >> chat
+            >> chien
+
+        * Chaque ligne garde son ``\n`` : ``readlines()`` en rend la **liste**
+        * ``strip()`` retire ce ``\n`` et les espaces autour
+        * ``for ligne in f:`` parcourt le fichier sans tout charger d'un coup
+
+    .. carte:: Écrire dans un fichier
+
+        .. code-block:: python
+
+            nom = "out.txt"
+
+            # écrase le contenu
+            with open(nom, "w") as f:
+                f.write("chat\n")
+
+            # ajoute à la fin
+            with open(nom, "a") as f:
+                f.write("chien\n")
+
+        * ``write()`` n'ajoute **aucun** retour à la ligne : il faut écrire le ``\n`` soi-même
+        * Le mode ``"w"`` vide le fichier dès l'ouverture, avant même d'écrire
+        * On ne peut pas lire un fichier ouvert en écriture
+
+    .. carte:: Vérifier avant d'agir
+
+        .. code-block:: python
+
+            from pathlib import Path
+
+            p = Path("in.txt")
+
+            if p.exists():
+                print("trouvé")
+            else:
+                print("absent")
+
+            >> trouvé
+
+        * Lire un fichier absent lève une erreur et arrête le programme
+        * ``p.exists()`` ou ``os.path.exists()`` répondent avant d'ouvrir
+        * Même réflexe avant de créer un dossier ou de supprimer un fichier
+
+    .. carte:: Parcourir un dossier
+
+        .. code-block:: python
+
+            import os
+            from pathlib import Path
+
+            os.listdir(".")
+            Path(".").iterdir()
+
+        * ``os.listdir`` rend une liste de **noms**, ``iterdir`` des objets ``Path``
+        * Les deux ne descendent pas dans les sous-dossiers
+        * ``os`` et ``pathlib`` font la même chose : choisissez-en un et tenez-vous-y
+
+    .. carte:: Fichier ou dossier ?
+
+        .. code-block:: python
+
+            p = Path("in.txt")
+
+            print(p.is_file())
+            print(p.is_dir())
+            print(p.name)
+            print(p.suffix)
+
+            >> True
+            >> False
+            >> in.txt
+            >> .txt
+
+        * ``is_file()`` et ``is_dir()`` distinguent les deux, ce que ``listdir`` ne fait pas
+        * ``name`` donne le nom seul, ``suffix`` l'extension
+        * Côté ``os`` : ``os.path.isfile()`` et ``os.path.isdir()``
+
+    .. carte:: Créer et supprimer
+
+        .. code-block:: python
+
+            os.mkdir("logs")
+
+            os.remove("out.txt")
+            os.rmdir("logs")
+
+        * ``mkdir`` échoue si le dossier existe déjà : vérifiez avant
+        * ``remove`` supprime un **fichier**, ``rmdir`` un **dossier vide**
+        * Côté ``pathlib`` : ``p.mkdir()``, ``p.unlink()``, ``p.rmdir()``
+        * Rien ne part à la corbeille : la suppression est définitive
+
+    .. carte:: Descendre dans l'arborescence
+
+        .. code-block:: python
+
+            d = Path(".")
+
+            for p in d.rglob("*.txt"):
+                # taille en octets
+                t = p.stat().st_size
+
+        * ``rglob`` parcourt les sous-dossiers, ``glob`` reste au premier niveau
+        * ``*.txt`` ne retient que les fichiers d'une extension
+        * ``stat().st_size`` donne la taille en octets, comme ``os.path.getsize``
+        * Côté ``os`` : ``os.walk`` fait le même parcours
+
+    .. carte:: Pièges à éviter
+
+        * Le mode ``"w"`` écrase sans prévenir : pour compléter un fichier, c'est ``"a"``
+        * ``write()`` ne saute pas de ligne tout seul
+        * ``readlines()`` garde les ``\n`` : pensez à ``strip()``
+        * Un chemin relatif dépend du dossier d'où le programme est lancé, pas de celui du fichier ``.py``
+        * ``os.remove`` sur un dossier, ou ``os.rmdir`` sur un fichier, lève une erreur
+.. FIN GROUPE
+
 .. slide::
 🏋️ Exercices supplémentaires
 --------------------
